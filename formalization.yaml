@@ -10,7 +10,7 @@ project:
 
 classification:
   arxiv: ["math.PR", "q-fin.MF"]
-  msc2020: ["60C05", "91G80", "60G42"]
+  msc2020: ["91G80", "60C05", "60E15"]
 
 sources:
   - title: "Any fixed correlation tolerance cuts the pairwise-fair trading gap from log log T to log* T"
@@ -71,9 +71,9 @@ sources:
     note: "Joint tail bounds under limited independence. Background for the literature comparison in sources/litsearch.md."
   - title: "Online Learning and Prediction with Eventual Almost Sure Guarantees"
     authors: ["Changlong Wu"]
-    id: "https://scholarspace.manoa.hawaii.edu/items/c717c308-8119-438f-9398-e668a281a9b7"
+    id: "https://hdl.handle.net/10125/76382"
     type: paper
-    location: "https://scholarspace.manoa.hawaii.edu/items/c717c308-8119-438f-9398-e668a281a9b7"
+    location: "https://hdl.handle.net/10125/76382"
     relationship: background
     author_endorsement: not-contacted
     note: "Dissertation, University of Hawaiʻi at Mānoa, 2021. Prediction with finitely many mistakes. Background for the literature comparison in sources/litsearch.md."
