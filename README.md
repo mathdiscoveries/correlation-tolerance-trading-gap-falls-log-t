@@ -54,7 +54,6 @@ None of these works states the results above. The [literature comparison](./sour
 - Shaza Abdallah and David Wajc, *Price of Ignorance in Pairwise-Independent Prophet Inequalities* (`arXiv:2612.01408`)
 - Nicolò Cesa-Bianchi and Gábor Lugosi, *On prediction of individual sequences* (`doi:10.1214/aos/1017939242`)
 - Brandon Yates, *The largest joint tails of k-wise independent random variables, and sharp exponential moments from limited joint information* (`doi:10.5281/zenodo.25585707`)
-- Changlong Wu, *Online Learning and Prediction with Eventual Almost Sure Guarantees* (https://hdl.handle.net/10125/76382)
 - Changlong Wu and Narayana Santhanam, *Prediction with eventual almost sure guarantees* (`arXiv:2001.03710`)
 - Elise Janvresse and Thierry De La Rue, *A Class of pairwise-independent Joinings* (`arXiv:0704.3358`), doi:10.1017/S0143385707000958
 
@@ -66,7 +65,6 @@ None of these works states the results above. The [literature comparison](./sour
 - **Shaza Abdallah and David Wajc**, *"Price of Ignorance in Pairwise-Independent Prophet Inequalities"* (`https://arxiv.org/abs/2612.01408`) — A competitive ratio under pairwise independence. Background for the literature comparison in sources/litsearch.md.
 - **Nicolò Cesa-Bianchi and Gábor Lugosi** (1999), *"On prediction of individual sequences"* (`doi:10.1214/aos/1017939242`) — Prediction with expert advice for arbitrary sequences. Background for the literature comparison in sources/litsearch.md.
 - **Brandon Yates**, *"The largest joint tails of k-wise independent random variables, and sharp exponential moments from limited joint information"* (`doi:10.5281/zenodo.25585707`) — Joint tail bounds under limited independence. Background for the literature comparison in sources/litsearch.md.
-- **Changlong Wu** (2021), *"Online Learning and Prediction with Eventual Almost Sure Guarantees"* (`https://hdl.handle.net/10125/76382`) — Dissertation, University of Hawaiʻi at Mānoa, 2021. Prediction with finitely many mistakes. Background for the literature comparison in sources/litsearch.md.
 - **Changlong Wu and Narayana Santhanam**, *"Prediction with eventual almost sure guarantees"* (`https://arxiv.org/abs/2001.03710`) — Also at https://changlongwu1993.github.io/papers/eas_full.pdf. Prediction with finitely many errors. Background for the literature comparison in sources/litsearch.md.
 - **Elise Janvresse and Thierry De La Rue** (2008), *"A Class of pairwise-independent Joinings"* (`https://arxiv.org/abs/0704.3358`) — Also in Ergodic Theory and Dynamical Systems 28(5), 2008, pages 1545-1557, doi:10.1017/S0143385707000958. Pairwise independence of copies of a stationary process. Background for the literature comparison in sources/litsearch.md.
 - **James B. Robertson and James M. Womack** (1985), *"A pairwise independent stationary stochastic process"* (`doi:10.1016/0167-7152(85)90017-3`) — Stationary pairwise independent processes of signs. Known here from its zbMATH review only.

@@ -69,14 +69,6 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Joint tail bounds under limited independence. Background for the literature comparison in sources/litsearch.md."
-  - title: "Online Learning and Prediction with Eventual Almost Sure Guarantees"
-    authors: ["Changlong Wu"]
-    id: "https://hdl.handle.net/10125/76382"
-    type: paper
-    location: "https://hdl.handle.net/10125/76382"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Dissertation, University of Hawaiʻi at Mānoa, 2021. Prediction with finitely many mistakes. Background for the literature comparison in sources/litsearch.md."
   - title: "Prediction with eventual almost sure guarantees"
     authors: ["Changlong Wu", "Narayana Santhanam"]
     id: "https://arxiv.org/abs/2001.03710"
