@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Any fixed correlation tolerance cuts the pairwise-fair trading gap from log log T to log* T"
-  description: "Fix T ≥ 2, a tolerance ρ in [0,1] and a cost c in [0,1/2] per unit traded. A trader knows the law of T up/down moves with mean 0 and pair correlations at most ρ in absolute value, and holds positions in [-1,1] that depend on past moves only and never lead to a negative net gain. Let D be the least expected gap to perfect foresight, over all such laws and rules. Then D differs from 2(1-2c) Λ(T,ρ) by at most 19, where Λ = log₂log₂ max(min(T,1/ρ),2) + (1-ρ) max(0, log* T - log*(1/ρ)), without the second term for ρ = 0. So for fixed ρ > 0 the gap is 2(1-2c)(1-ρ) log* T up to a bound that depends on ρ. For fixed c < 1/2, the law 2(1-2c) log₂log₂ T + O(1) holds if and only if, for some δ > 0, the tolerance is at most T^(-δ) for all large T. Lean proves all 8 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/correlation-tolerance-trading-gap-falls-log-t"
+  description: "Fix T ≥ 2, a tolerance ρ in [0,1] and a cost c in [0,1/2] per unit traded. A trader knows the law of T up/down moves with mean 0 and pair correlations at most ρ in absolute value, and holds positions in [-1,1] that depend on past moves only and never give a negative net gain. Let D be the least expected gap to perfect foresight, over all such laws and rules. Then D differs from 2(1-2c) Λ(T,ρ) by at most 19, where Λ = log₂log₂ max(min(T,1/ρ),2) + (1-ρ) max(0, log* T - log*(1/ρ)), without the second term for ρ = 0. For fixed ρ > 0, D is 2(1-2c)(1-ρ) log* T + O_ρ(1). The case ρ = 0 is an earlier result of the same author, reproved here. For fixed c < 1/2, the law 2(1-2c) log₂log₂ T + O(1) holds exactly when, for some δ > 0, the tolerance is at most T^(-δ) for all large T. Lean proves all 8 statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/correlation-tolerance-trading-gap-falls-log-t"
   authors: ["Tyler B. Hughes"]
   license: "Apache-2.0"
   responsible_maintainers: ["Tyler B. Hughes"]
@@ -152,7 +152,7 @@ automation:
     - method: agent
       models: []
       framework: "Lean 4 and Mathlib"
-      tool_setup: "Lake builds the modules, and Verify.lean prints the axioms of every public library theorem."
+      tool_setup: "Lake builds the modules, and Verify.lean prints the axioms of the library theorems listed in it, among them all 8 compared ones."
       prompting_notes: "AI systems translated the statements, wrote the proofs, and wrote the witnesses and tests."
   spend_usd: "not tracked"
   notes: "The human author built and operated the automated workflow and oversees release decisions. AI systems handled mathematical discovery, proof drafting, and Lean 4 formalization. The Lean 4 kernel checked the library, and Verify.lean reported the axioms of its theorems. Specific AI model names and versions are not included in this archive."

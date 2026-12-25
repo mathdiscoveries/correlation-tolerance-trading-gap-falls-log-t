@@ -32,7 +32,7 @@ Two more theorems support the definitions. `leastGap_isGLB` shows that `D_c(T; Ï
 
 ## Lean package
 
-Lean and Mathlib use `v4.35.0`. The default Lake targets are `PairwiseFairSolventTradingGapSynthesis`, `Challenge` and `Solution`. Build `PairwiseFairSolventTradingGapSynthesis.Verify` to print the axioms of every public library theorem.
+Lean and Mathlib use `v4.35.0`. The default Lake targets are `PairwiseFairSolventTradingGapSynthesis`, `Challenge` and `Solution`. Build `PairwiseFairSolventTradingGapSynthesis.Verify` to print the axioms of the library theorems listed there, among them all 8 compared ones.
 
 - [Challenge](./Challenge.lean) states the 8 compared theorems with placeholders. [Solution](./Solution.lean) imports the library, which proves all 8 statements listed in [comparator.json](./comparator.json) with the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 - [Defs](./PairwiseFairSolventTradingGapSynthesis/Defs.lean) has the definitions and [LogStar](./PairwiseFairSolventTradingGapSynthesis/LogStar.lean) the facts about `log*`.
