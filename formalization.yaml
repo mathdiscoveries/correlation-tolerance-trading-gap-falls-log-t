@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Any fixed correlation tolerance cuts the pairwise-fair trading gap from log log T to log* T"
+  description: "Fix T ≥ 2, a tolerance ρ in [0,1] and a cost c in [0,1/2] per unit traded. A trader knows the law of T up/down moves with mean 0 and pair correlations at most ρ in absolute value, and holds positions in [-1,1] that depend on past moves only and never lead to a negative net gain. Let D be the least expected gap to perfect foresight, over all such laws and rules. Then D differs from 2(1-2c) Λ(T,ρ) by at most 19, where Λ = log₂log₂ max(min(T,1/ρ),2) + (1-ρ) max(0, log* T - log*(1/ρ)), without the second term for ρ = 0. So for fixed ρ > 0 the gap is 2(1-2c)(1-ρ) log* T up to a bound that depends on ρ. For fixed c < 1/2, the law 2(1-2c) log₂log₂ T + O(1) holds if and only if, for some δ > 0, the tolerance is at most T^(-δ) for all large T. Lean proves all 8 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/correlation-tolerance-trading-gap-falls-log-t"
+  authors: ["Tyler B. Hughes"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Tyler B. Hughes"]
+
+classification:
+  arxiv: ["math.PR", "q-fin.MF"]
+  msc2020: ["60C05", "91G80", "60G42"]
+
+sources:
+  - title: "Any fixed correlation tolerance cuts the pairwise-fair trading gap from log log T to log* T"
+    authors: ["Tyler B. Hughes"]
+    id: "https://mathdiscoveries.org/results/correlation-tolerance-trading-gap-falls-log-t"
+    type: original-proof
+    location: "https://mathdiscoveries.org/results/correlation-tolerance-trading-gap-falls-log-t"
+    relationship: other
+    author_endorsement: participated
+    note: "The original source of the results, proved together with this package. The written proof is in sources/target.md and sources/proof.md."
+  - title: "On the Joint Entropy of d-Wise-Independent Variables"
+    authors: ["Dmytro Gavinsky", "Pavel Pudlák"]
+    id: "https://arxiv.org/abs/1503.08154"
+    type: paper
+    location: "https://arxiv.org/abs/1503.08154"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Also in Commentationes Mathematicae Universitatis Carolinae 57(3), 2016, pages 333-343. Bounds on the entropy of exactly independent d-tuples. Background for the literature comparison in sources/litsearch.md."
+  - title: "Random walks with k-wise independent increments"
+    authors: ["Itai Benjamini", "Gady Kozma", "Dan Romik"]
+    id: "https://arxiv.org/abs/math/0405601"
+    type: paper
+    location: "https://arxiv.org/abs/math/0405601"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Partial sums of moves of which any k are independent. Background for the literature comparison in sources/litsearch.md."
+  - title: "Entropy Versus Pairwise Independence"
+    authors: ["László Babai"]
+    id: "https://people.cs.uchicago.edu/~laci/papers/13augEntropy.pdf"
+    type: paper
+    location: "https://people.cs.uchicago.edu/~laci/papers/13augEntropy.pdf"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Preliminary version of 2013. Entropy bounds for families with small pair correlations. Background for the literature comparison in sources/litsearch.md."
+  - title: "Price of Ignorance in Pairwise-Independent Prophet Inequalities"
+    authors: ["Shaza Abdallah", "David Wajc"]
+    id: "https://arxiv.org/abs/2612.01408"
+    type: paper
+    location: "https://arxiv.org/abs/2612.01408"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "A competitive ratio under pairwise independence. Background for the literature comparison in sources/litsearch.md."
+  - title: "On prediction of individual sequences"
+    authors: ["Nicolò Cesa-Bianchi", "Gábor Lugosi"]
+    id: "doi:10.1214/aos/1017939242"
+    type: paper
+    location: "The Annals of Statistics 27(6), 1999, pages 1865-1895 (https://doi.org/10.1214/aos/1017939242)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prediction with expert advice for arbitrary sequences. Background for the literature comparison in sources/litsearch.md."
+  - title: "The largest joint tails of k-wise independent random variables, and sharp exponential moments from limited joint information"
+    authors: ["Brandon Yates"]
+    id: "doi:10.5281/zenodo.25585707"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25585707"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Joint tail bounds under limited independence. Background for the literature comparison in sources/litsearch.md."
+  - title: "Online Learning and Prediction with Eventual Almost Sure Guarantees"
+    authors: ["Changlong Wu"]
+    id: "https://scholarspace.manoa.hawaii.edu/items/c717c308-8119-438f-9398-e668a281a9b7"
+    type: paper
+    location: "https://scholarspace.manoa.hawaii.edu/items/c717c308-8119-438f-9398-e668a281a9b7"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Dissertation, University of Hawaiʻi at Mānoa, 2021. Prediction with finitely many mistakes. Background for the literature comparison in sources/litsearch.md."
+  - title: "Prediction with eventual almost sure guarantees"
+    authors: ["Changlong Wu", "Narayana Santhanam"]
+    id: "https://arxiv.org/abs/2001.03710"
+    type: paper
+    location: "https://arxiv.org/abs/2001.03710"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Also at https://changlongwu1993.github.io/papers/eas_full.pdf. Prediction with finitely many errors. Background for the literature comparison in sources/litsearch.md."
+  - title: "A Class of pairwise-independent Joinings"
+    authors: ["Elise Janvresse", "Thierry De La Rue"]
+    id: "https://arxiv.org/abs/0704.3358"
+    type: paper
+    location: "https://arxiv.org/abs/0704.3358"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Also in Ergodic Theory and Dynamical Systems 28(5), 2008, pages 1545-1557, doi:10.1017/S0143385707000958. Pairwise independence of copies of a stationary process. Background for the literature comparison in sources/litsearch.md."
+  - title: "A pairwise independent stationary stochastic process"
+    authors: ["James B. Robertson", "James M. Womack"]
+    id: "doi:10.1016/0167-7152(85)90017-3"
+    type: paper
+    location: "https://doi.org/10.1016/0167-7152(85)90017-3"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Stationary pairwise independent processes of signs. Known here from its zbMATH review only."
+  - title: "Self-Directed Linear Classification"
+    authors: ["Ilias Diakonikolas", "Vasilis Kontonis", "Christos Tzamos", "Nikos Zarifis"]
+    id: "https://arxiv.org/abs/2308.03142"
+    type: paper
+    location: "https://arxiv.org/abs/2308.03142"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "A mistake bound of order d log log n for halfspaces when the learner chooses the order of the points."
+  - title: "The Dimension of Self-Directed Learning"
+    authors: ["Pramith Devulapalli", "Steve Hanneke"]
+    id: "https://arxiv.org/abs/2402.13400"
+    type: paper
+    location: "https://arxiv.org/abs/2402.13400"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "A dimension that equals the mistake bound when the learner chooses the order of the points."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "PairwiseFairSolventTradingGapSynthesis"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "PairwiseFairSolventTradingGapSynthesis/Verify.lean"
+  sanity_file: "PairwiseFairSolventTradingGapSynthesis/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 8
+  exact_claims: 14
+  total_claims: 14
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "All 8 compared statements under their stated hypotheses."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lake builds the modules, and Verify.lean prints the axioms of every public library theorem."
+      prompting_notes: "AI systems translated the statements, wrote the proofs, and wrote the witnesses and tests."
+  spend_usd: "not tracked"
+  notes: "The human author built and operated the automated workflow and oversees release decisions. AI systems handled mathematical discovery, proof drafting, and Lean 4 formalization. The Lean 4 kernel checked the library, and Verify.lean reported the axioms of its theorems. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "No statement is weakened and no external result is assumed. Some steps of the written proof have another proof in Lean. The main ones are sign matrices with orthogonal rows in place of characters, carriers chosen one after the other, a simpler tower of block counts, and a direct proof of the last corollary. They are listed in sources/lean-proof.md."
+
+review:
+  status: unchecked
+  reviewers: []
+
+alignment:
+  namespace: "PairwiseFairSolventTradingGapSynthesis"
+  theorems:
+    - name: "logStar_spec"
+      informal: "For every real x, applying log₂ to x logStar(x) times gives a number ≤ 1, and no smaller number of steps does. It is 0 for x ≤ 1, and log*2 = 1, log*4 = 2, log*16 = 3, log*65536 = 4."
+    - name: "leastGap_isGLB"
+      informal: "For every horizon T, every ρ ≥ 0 and every c in [0, 1/2], D_c(T;ρ) and D°_c(T;ρ) are the greatest lower bounds of the expected gaps they range over, and 0 ≤ D°_c(T;ρ) ≤ D_c(T;ρ)."
+    - name: "near_fair_crossover"
+      informal: "For all integers T ≥ 2, all ρ in [0, 1] and all c in [0, 1/2], |D_c(T;ρ) - 2(1-2c) Λ(T,ρ)| ≤ 19."
+    - name: "lower_bound"
+      informal: "For all integers T ≥ 2, all ρ in [0, 1] and all c in [0, 1/2], the expected gap of every rule, solvent or not, under every probability law of length T with |E r_s r_t| ≤ ρ for all s < t is at least 2(1-2c)(Λ(T,ρ) - 9.4). So D°_c(T;ρ) has the same lower bound."
+    - name: "upper_bound"
+      informal: "For every ρ in [0, 1] there are one infinite ρ-fair law and one rule such that for every c in [0, 1/2]: on every prefix of positive probability the net gain is at least 0, and at least 3 from the date 20 on; for every integer T ≥ 2 the gap on every prefix of length T of positive probability is at most 2(1-2c)(ℓ(min(T,1/ρ)) + Δ(T,ρ)) + 17; and for every integer T ≥ 2 the expected gap is at most 2(1-2c) Λ(T,ρ) + 19."
+    - name: "fixed_tolerance"
+      informal: "For every ρ in (0, 1] there is a constant C such that |D_c(T;ρ) - 2(1-2c)(1-ρ) log*T| ≤ C for all integers T ≥ 2 and all c in [0, 1/2]."
+    - name: "logLog_law_iff"
+      informal: "For every c in [0, 1/2) and all tolerances ρ_T in [0, 1]: some constant C satisfies |D_c(T;ρ_T) - 2(1-2c) log₂log₂T| ≤ C for all sufficiently large T if and only if some δ > 0 satisfies ρ_T ≤ T^(-δ) for all sufficiently large T."
+    - name: "exact_case"
+      informal: "For all integers T ≥ 2 and all c in [0, 1/2], |D_c(T;0) - 2(1-2c) log₂log₂T| ≤ 19."

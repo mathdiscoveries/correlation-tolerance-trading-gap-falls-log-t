@@ -1,0 +1,391 @@
+'PairwiseFairSolventTradingGapSynthesis.exists_iterate_logb_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.iterate_logStar_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_of_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_two_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_two_rpow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.abs_position_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.abs_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.gap_ge_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.gap_ge_errors_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.move_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.move_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.netGain_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.netGain_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.netGain_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.position_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sign_beq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sign_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sign_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sign_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_Icc_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.tradingGap_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.tradingGap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.exists_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_exp_signs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.exists_isHadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.misses_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.misses_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGain_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGain_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGain_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGain_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGain_solvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGain_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGain_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGain_warm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGain_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGap_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGap_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGap_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGap_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pathGap_warm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pr_le_of_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pr_le_of_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pr_le_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pr_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pr_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pr_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.second_moment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.bits_eq_of_missSet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.mem_missSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.missSet_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_card_missSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.two_mul_pr_missed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.deadline_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.deadline_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.deadline_succ_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.deadline_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.exists_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.expected_mistakes_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.missSet_filter_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pr_deficit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pr_firstDeficit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.two_mul_deadline_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.card_smallSets_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.expected_mistakes_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.mistakes_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pr_quietWindow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sq_lt_two_pow' depends on axioms: [propext]
+'PairwiseFairSolventTradingGapSynthesis.towerExp_ge' depends on axioms: [propext, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.towerExp_lt' depends on axioms: [propext, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.towerExp_one_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.add_one_le_two_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.exists_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.exists_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logLog_le_of_lt_deadline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_tower_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logb_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.lower_bound_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.rate_le_expected_mistakes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sq_le_two_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.take_ofFn' depends on axioms: [propext, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.tower_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.two_mul_le_two_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.weighted_of_pairsWithin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.window_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Epoch.label_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Epoch.move_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Epoch.pos_ne_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Stage.Good.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Stage.extends_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Stage.next_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Stage.next_mis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Stage.next_p_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Stage.next_p_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Stage.next_r_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Stage.next_r_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Stage.next_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.pat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.tri_eq' depends on axioms: [propext, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Epoch.real_eq_cls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.PhaseOne.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.h8_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.row_eq' depends on axioms: [propext, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_cls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_coord_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_coord_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_coord_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_eq_zero_of_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_pat_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_sign_mul_bool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.PhaseTwo.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.card_absorbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.exists_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.exists_carriers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.live_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_live_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_unabsorbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_unabsorbed_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.unabsorbed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.baseMove_fresh' depends on axioms: [propext]
+'PairwiseFairSolventTradingGapSynthesis.base_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.base_eq_of_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.base_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.base_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.base_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.base_phaseOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.base_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.card_coord_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.decode_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_sign_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.First.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.First.toSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.PhaseOne.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Second.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Stage.next_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.carrier_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.exists_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.first_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.four_le_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.thirteen_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.tower_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.tower_ge_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.two_mul_add_six_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.B_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.D_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.D_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.D_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.e_ψ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.exists_of_isSupported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.expectedGap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.firstMoves_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.integrable_ψ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.integral_ψ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.isFairLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.lt_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.measurable_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.measurable_moves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.measurable_ψ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.mis_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.misses_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.move_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.moves_poss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.neK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.p_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.position_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.poss_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.pre_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.pre_take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.r_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.ruleGain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.rule_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.solvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.sum_alive_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.tradingGap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.μ_ψ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.ψ_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.K_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.alive_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.first_index_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Chain.sum_alive_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.card_le_of_forall_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.exists_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.exists_good_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.exists_phase_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.le_logLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logLog_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logLog_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_tower_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.sum_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.IsFairLaw.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.IsFairLaw.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.IsSupported.at_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.allGaps_bddBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.exact_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.expectedGap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.leastGap_isGLB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logLog_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.near_fair_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.solventGaps_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.solventGaps_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.fixed_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logLog_law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logLog_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_natCast_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logStar_two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.logb_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.rate_eq_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.rate_le_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.allGaps_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.allGaps_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.clairvoyantGain_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.clairvoyantGain_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.exact_case_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.expectedGap_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.expectedGap_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.firstMoves_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.firstMoves_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.fixed_tolerance_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.isFairLaw_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.isFairLaw_fails_tolerance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.isFairLaw_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.isSolvent_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.isSolvent_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.isSupported_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.isSupported_fails_long' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.isSupported_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.leastGapWithoutSolvency_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.leastGapWithoutSolvency_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.leastGap_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.leastGap_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.leastGap_isGLB_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.logLog_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.logLog_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.logLog_law_iff_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.logStar_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.logStar_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.logStar_spec_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.lower_bound_law_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.lower_bound_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.move_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.move_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.near_fair_crossover_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.netGain_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.netGain_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.pairHorizon_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.pairHorizon_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.pairsWithin_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.pairsWithin_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.position_causal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.position_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.position_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.rate_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.rate_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.ruleGain_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.ruleGain_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.rule_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.rule_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.sign_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.sign_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.solventGaps_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.solventGaps_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.starExcess_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.starExcess_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.tradingGap_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.tradingGap_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PairwiseFairSolventTradingGapSynthesis.Sanity.upper_bound_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

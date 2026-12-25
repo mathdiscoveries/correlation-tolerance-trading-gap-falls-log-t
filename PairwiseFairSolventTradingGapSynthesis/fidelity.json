@@ -1,0 +1,541 @@
+{
+  "schema_version": 2,
+  "discipline": "econ-finance",
+  "sources_sha256": "c43d79df4e7d425fb5291e31720be920d1bff3e01c9811c0915a8ffbeac9044d",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 283,
+    "specification_definitions": 23,
+    "compared_theorems": 8,
+    "supporting": 275,
+    "note": "PairwiseFairSolventTradingGapSynthesis/Verify.lean issues standalone #print axioms queries for all 283 public theorem declarations (8 compared theorems in Challenge.lean and comparator.json, 217 supporting library theorems, and 58 Sanity theorems), confirming only standard Lean axioms (propext, Classical.choice, Quot.sound). Public definitions, structures, abbreviations, and instances (91 definitions/structures/abbreviations and 4 instances) as well as 21 private helper lemmas do not have standalone #print axioms queries, though every dependency of the 283 queried theorems is transitively checked by the Lean kernel. The comparator verified all 8 compared theorems and 26 specification definition entries (the 23 domain-model definitions plus structure constructors/projections) with 0 mismatches."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "is_main": true,
+      "informal_statement": "If all pairs are exactly uncorrelated, the least expected shortfall from perfect foresight is 2(1-2c) log2 log2 T + O(1). [Theorem context: For all integers T ≥ 2 and all c in [0, 1/2], |D_c(T;0) - 2(1-2c) log₂log₂T| ≤ 19.]",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.exact_case",
+      "lean_statement_sha256": "f962f65a651b3952573807b14f6ca78a44e9a5ea9bc27672dfe5ae4eb7a5e260",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.exact_case_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C2",
+      "is_main": true,
+      "informal_statement": "We prove that if correlations up to a fixed r > 0 are allowed, it falls to 2(1-2c)(1-r) log* T + O(1), where log* counts how often one takes logs to reach 1. [Theorem context: For every ρ in (0, 1] there is a constant C such that |D_c(T;ρ) - 2(1-2c)(1-ρ) log*T| ≤ C for all integers T ≥ 2 and all c in [0, 1/2].]",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.fixed_tolerance",
+      "lean_statement_sha256": "fd363a88ee4adaf07333c0921b14e90df28fbae51c6e86511ef92277ef18baf0",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.fixed_tolerance_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C3",
+      "is_main": true,
+      "informal_statement": "The log log law survives only if the tolerance is at most a negative power of T. [Theorem context: For every c in [0, 1/2) and all tolerances ρ_T in [0, 1]: some constant C satisfies |D_c(T;ρ_T) - 2(1-2c) log₂log₂T| ≤ C for all sufficiently large T if and only if some δ > 0 satisfies ρ_T ≤ T^(-δ) for all sufficiently large T.]",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff",
+      "lean_statement_sha256": "6c2866c094c689cc89c2df59ef6c2bcbc19c9063b4eb12ac4cdcc70d3314a09f",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.logLog_law_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C4",
+      "is_main": true,
+      "informal_statement": "For every horizon T, correlation tolerance r and cost c up to 1/2, the least expected shortfall from perfect foresight is known within 19: it is 2(1-2c) times a quantity that grows like log2 log2 T up to horizon 1/r and beyond it only like (1-r) times log* T. [Theorem context: For all integers T ≥ 2, all ρ in [0, 1] and all c in [0, 1/2], |D_c(T;ρ) - 2(1-2c) Λ(T,ρ)| ≤ 19.]",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.near_fair_crossover",
+      "lean_statement_sha256": "427b867fc4e89863b0b1b2c7ba7263fc95bbec7496f04e65c43a99f649ada9c4",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.near_fair_crossover_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C5",
+      "is_main": false,
+      "informal_statement": "D°_c(T;ρ) is the same infimum without the solvency requirement, so D°_c ≤ D_c.",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.leastGap_isGLB",
+      "lean_statement_sha256": "a9cba455d5c12ea4f0a83fd4a0a7e734f8402d7dfd056e877cfa263f83d34730",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.leastGap_isGLB_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C6",
+      "is_main": false,
+      "informal_statement": "For every real x, applying log₂ to x logStar(x) times gives a number ≤ 1, and no smaller number of steps does. It is 0 for x ≤ 1, and log*2 = 1, log*4 = 2, log*16 = 3, log*65536 = 4.",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.logStar_spec",
+      "lean_statement_sha256": "f75b135df0a86d995cd0bf7b531fdad165def3ea530d644096261b56891cf639",
+      "witness_coverage": "inapplicable",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C7",
+      "is_main": true,
+      "informal_statement": "For all integers T ≥ 2, all ρ ∈ [0,1] and all c ∈ [0,1/2], | D_c(T;ρ) − 2(1−2c) Λ(T,ρ) | ≤ 19. [Theorem context: For all integers T ≥ 2, all ρ in [0, 1] and all c in [0, 1/2], |D_c(T;ρ) - 2(1-2c) Λ(T,ρ)| ≤ 19.]",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.near_fair_crossover",
+      "lean_statement_sha256": "427b867fc4e89863b0b1b2c7ba7263fc95bbec7496f04e65c43a99f649ada9c4",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.near_fair_crossover_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C8",
+      "is_main": true,
+      "informal_statement": "D°_c(T;ρ) ≥ 2(1−2c)(Λ(T,ρ) − 9.4). This holds for every law with |E r_s r_t| ≤ ρ for all s < t, even if the means are not zero.",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.lower_bound",
+      "lean_statement_sha256": "5973b653746193e2bea54d3a1dde0b0d499037839183aa6bb74954bb268b5b68",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.lower_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C9",
+      "is_main": true,
+      "informal_statement": "For each ρ ∈ [0,1] there are one infinite ρ-fair law and one rule θ, both independent of T and of c, such that for every c ∈ [0,1/2]. [Theorem context: For every ρ in [0, 1] there are one infinite ρ-fair law and one rule such that for every c in [0, 1/2]: on every prefix of positive probability the net gain is at least 0, and at least 3 from the date 20 on; for every integer T ≥ 2 the gap on every prefix of length T of positive probability is at most 2(1-2c)(ℓ(min(T,1/ρ)) + Δ(T,ρ)) + 17; and for every integer T ≥ 2 the expected gap is at most 2(1-2c) Λ(T,ρ) + 19.]",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.upper_bound",
+      "lean_statement_sha256": "41b1f0b7a798c6a6752b8f076140b05488a23b25c126a61ca9ac8f0f0db25a30",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.upper_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C10",
+      "is_main": true,
+      "informal_statement": "P_n(θ) ≥ 0 for all n ≥ 1 on every supported prefix, and P_n(θ) ≥ 3 there for all n ≥ 20. [Theorem context: For every ρ in [0, 1] there are one infinite ρ-fair law and one rule such that for every c in [0, 1/2]: on every prefix of positive probability the net gain is at least 0, and at least 3 from the date 20 on; for every integer T ≥ 2 the gap on every prefix of length T of positive probability is at most 2(1-2c)(ℓ(min(T,1/ρ)) + Δ(T,ρ)) + 17; and for every integer T ≥ 2 the expected gap is at most 2(1-2c) Λ(T,ρ) + 19.]",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.upper_bound",
+      "lean_statement_sha256": "41b1f0b7a798c6a6752b8f076140b05488a23b25c126a61ca9ac8f0f0db25a30",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.upper_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C11",
+      "is_main": true,
+      "informal_statement": "“Q_T − P_T(θ) ≤ 2(1−2c)( ℓ(min(T,1/ρ)) + Δ(T,ρ) ) + 17 for all T ≥ 2 on every supported prefix” and “E[Q_T − P_T(θ)] ≤ 2(1−2c) Λ(T,ρ) + 19 for all T ≥ 2.”. [Theorem context: For every ρ in [0, 1] there are one infinite ρ-fair law and one rule such that for every c in [0, 1/2]: on every prefix of positive probability the net gain is at least 0, and at least 3 from the date 20 on; for every integer T ≥ 2 the gap on every prefix of length T of positive probability is at most 2(1-2c)(ℓ(min(T,1/ρ)) + Δ(T,ρ)) + 17; and for every integer T ≥ 2 the expected gap is at most 2(1-2c) Λ(T,ρ) + 19.]",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.upper_bound",
+      "lean_statement_sha256": "41b1f0b7a798c6a6752b8f076140b05488a23b25c126a61ca9ac8f0f0db25a30",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.upper_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C12",
+      "is_main": true,
+      "informal_statement": "For fixed ρ ∈ (0,1], D_c(T;ρ) = 2(1−2c)(1−ρ) log\\*T + O_ρ(1), uniformly in c ∈ [0,1/2] and T ≥ 2. [Theorem context: For every ρ in (0, 1] there is a constant C such that |D_c(T;ρ) - 2(1-2c)(1-ρ) log*T| ≤ C for all integers T ≥ 2 and all c in [0, 1/2].]",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.fixed_tolerance",
+      "lean_statement_sha256": "fd363a88ee4adaf07333c0921b14e90df28fbae51c6e86511ef92277ef18baf0",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.fixed_tolerance_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C13",
+      "is_main": true,
+      "informal_statement": "Fix c ∈ [0,1/2) and any tolerances ρ_T ∈ [0,1]. Then D_c(T;ρ_T) = 2(1−2c) log₂log₂T + O(1) as T → ∞ if and only if there is δ > 0 with ρ_T ≤ T^{−δ} for all sufficiently large T. [Theorem context: For every c in [0, 1/2) and all tolerances ρ_T in [0, 1]: some constant C satisfies |D_c(T;ρ_T) - 2(1-2c) log₂log₂T| ≤ C for all sufficiently large T if and only if some δ > 0 satisfies ρ_T ≤ T^(-δ) for all sufficiently large T.]",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff",
+      "lean_statement_sha256": "6c2866c094c689cc89c2df59ef6c2bcbc19c9063b4eb12ac4cdcc70d3314a09f",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.logLog_law_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C14",
+      "is_main": true,
+      "informal_statement": "For ρ = 0 the theorem reads |D_c(T;0) − 2(1−2c) log₂log₂T| ≤ 19. [Theorem context: For all integers T ≥ 2 and all c in [0, 1/2], |D_c(T;0) - 2(1-2c) log₂log₂T| ≤ 19.]",
+      "lean_theorem": "PairwiseFairSolventTradingGapSynthesis.exact_case",
+      "lean_statement_sha256": "f962f65a651b3952573807b14f6ca78a44e9a5ea9bc27672dfe5ae4eb7a5e260",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PairwiseFairSolventTradingGapSynthesis.Sanity.exact_case_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.IsFairLaw.mk",
+      "kind": "junk_value_api",
+      "justification": "MeasureTheory.integral integrates omega |-> sign (omega t), which is measurable on the product sigma-algebra MeasurableSpace.pi and bounded in {-1, 1}, under a probability measure (IsProbabilityMeasure P via pairsWithin). Always Bochner-integrable; never defaults to 0."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.IsFairLaw.rec",
+      "kind": "junk_value_api",
+      "justification": "Eliminator of IsFairLaw carrying the same bounded measurable integrand sign (omega t) under a probability measure; always Bochner-integrable."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.PairsWithin.mk",
+      "kind": "junk_value_api",
+      "justification": "MeasureTheory.integral integrates omega |-> sign (omega s) * sign (omega t), which is measurable on MeasurableSpace.pi and bounded in {-1, 1}, under IsProbabilityMeasure P. Always Bochner-integrable; never hits the non-integrable 0 fallback."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.PairsWithin.rec",
+      "kind": "junk_value_api",
+      "justification": "Eliminator of PairsWithin carrying the same bounded measurable product integrand under IsProbabilityMeasure P; always Bochner-integrable."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.exact_case",
+      "kind": "division_operator",
+      "justification": "The only division is the literal constant (1 / 2 : Real) with nonzero denominator 2."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.exact_case",
+      "kind": "junk_value_api",
+      "justification": "Real.logb 2 (Real.logb 2 T) is evaluated under hT : 2 <= T, so (T : Real) >= 2 and Real.logb 2 T >= 1 > 0; neither logarithm hits the <= 0 junk domain."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.exact_case",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (details = []): both subtractions (leastGap c T 0 - ... and 1 - 2 * c) are in Real, not Nat."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.expectedGap",
+      "kind": "junk_value_api",
+      "justification": "MeasureTheory.integral integrates omega |-> tradingGap c theta (List.ofFn omega) over the finite discrete space Fin T -> Bool under a probability measure P; every function on a finite space is integrable under a finite measure."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.fixed_tolerance",
+      "kind": "division_operator",
+      "justification": "The only division is the literal constant (1 / 2 : Real) with nonzero denominator 2."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.fixed_tolerance",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (details = []): all subtractions (leastGap - ..., 1 - 2 * c, 1 - rho) are in Real, not Nat."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.leastGap",
+      "kind": "junk_value_api",
+      "justification": "Real.sInf is applied to solventGaps c T rho, which leastGap_isGLB proves is nonempty and bounded below by 0 (with IsGLB) for all T : Nat, rho >= 0, and c in [0, 1/2], ruling out the empty/unbounded 0 fallback."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.leastGapWithoutSolvency",
+      "kind": "junk_value_api",
+      "justification": "Real.sInf is applied to allGaps c T rho, which leastGap_isGLB proves is nonempty and bounded below by 0 (with IsGLB) for all T : Nat, rho >= 0, and c in [0, 1/2], ruling out the empty/unbounded 0 fallback."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.leastGap_isGLB",
+      "kind": "division_operator",
+      "justification": "The only division is the literal constant (1 / 2 : Real) with nonzero denominator 2."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.logLog",
+      "kind": "junk_value_api",
+      "justification": "Real.logb 2 (Real.logb 2 (max x 2)) always has max x 2 >= 2 and Real.logb 2 (max x 2) >= 1 > 0 for every x : Real, so neither logarithm enters its <= 0 junk domain."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff",
+      "kind": "division_operator",
+      "justification": "The only division is the literal constant (1 / 2 : Real) with nonzero denominator 2."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff",
+      "kind": "junk_value_api",
+      "justification": "Real.logb 2 (Real.logb 2 T) appears under Filter.atTop (eventually for all sufficiently large T : Nat), so finitely many T < 2 have no effect and for all T >= 2 both arguments are >= 1 > 0."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (details = []): all subtractions (leastGap - ..., 1 - 2 * c, -delta) are in Real, not Nat."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.logStar",
+      "kind": "junk_value_api",
+      "justification": "For Nat.sInf, logStar_nonempty (exposed in logStar_spec) proves {k : Nat | (Real.logb 2)^[k] x <= 1} is nonempty for every x : Real, so Nat.sInf never falls back to 0 on an empty set. For Real.logb, iterates stop at the first k with iterate <= 1: if x <= 1 then k = 0 without invoking logb; if x > 1 every iterate prior to logStar x is > 1 > 0."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.logStar_spec",
+      "kind": "junk_value_api",
+      "justification": "States existence and minimality of k with (Real.logb 2)^[k] x <= 1; while an iterate is > 1 every logb 2 evaluation has argument > 1 > 0, and once <= 1 is reached at logStar x the minimality clause logStar x <= k is unaffected by any post-stopping iterates."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.lower_bound",
+      "kind": "division_operator",
+      "justification": "The only division is the literal constant (1 / 2 : Real) with nonzero denominator 2."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.lower_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (details = []): both subtractions (1 - 2 * c and rate T rho - 9.4) are in Real, not Nat."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.move",
+      "kind": "nat_truncating_sub",
+      "justification": "Nat subtraction t - 1 is guarded by the else branch of if t = 0 then 0 else ..., so it is only evaluated for t >= 1 and never truncates."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.near_fair_crossover",
+      "kind": "division_operator",
+      "justification": "The only division is the literal constant (1 / 2 : Real) with nonzero denominator 2."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.near_fair_crossover",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (details = []): both subtractions (leastGap c T rho - ... and 1 - 2 * c) are in Real, not Nat."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.netGain",
+      "kind": "nat_truncating_sub",
+      "justification": "Nat subtraction t - 1 appears exclusively inside Finset.sum over t in Finset.Icc 1 n, where 1 <= t holds for every summand, so it never truncates."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.pairHorizon",
+      "kind": "division_operator",
+      "justification": "Real division 1 / rho is guarded by the else branch of if rho = 0 then (T : Real) else min (T : Real) (1 / rho), so division by 0 never occurs."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.position",
+      "kind": "nat_truncating_sub",
+      "justification": "Nat subtraction t - 1 is guarded by the else branch of if t = 0 then 0 else ..., so it is only evaluated for t >= 1 and never truncates."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.rate",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (details = []): 1 - rho is subtraction in Real, not Nat."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.starExcess",
+      "kind": "division_operator",
+      "justification": "Real division 1 / rho is guarded by the else branch of if rho = 0 then 0 else ..., so division by 0 never occurs."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.starExcess",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (details = []): (logStar T : Real) - logStar (1 / rho) casts to Real before subtracting, so Nat truncation does not occur."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.upper_bound",
+      "kind": "division_operator",
+      "justification": "The only division is the literal constant (1 / 2 : Real) with nonzero denominator 2."
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.upper_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (details = []): 1 - 2 * c is subtraction in Real, not Nat."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.sign",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (binary sign moves in {-1, +1}).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Bijection from Bool to {-1, +1} mapping true to +1 and false to -1; tested positively and negatively in Sanity.lean."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.move",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (sequence of binary moves r_1, ..., r_n with r_0 = 0).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Indexes prefix x = [r_1, ..., r_n] with r_0 = 0 (clairvoyant starting position) and r_t = sign x[t-1] for 1 <= t <= n."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.Rule",
+      "discipline": "econ-finance",
+      "canonical_reference": "Hans Föllmer and Alexander Schied, Stochastic Finance: An Introduction in Discrete Time (4th ed., De Gruyter, 2016), Section 5.1 (predictable trading strategies); specialized to bounded causal positions in [-1, 1] on binary moves in the Setting section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Allows arbitrary real-valued adapted functions List Bool -> [-1, 1] (no discretization or parametric restriction); in exact bijection with families {theta_t : {+-1}^(t-1) -> [-1, 1]}."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.position",
+      "discipline": "econ-finance",
+      "canonical_reference": "Hans Föllmer and Alexander Schied, Stochastic Finance: An Introduction in Discrete Time (4th ed., De Gruyter, 2016), Section 5.1 (predictable trading strategies); stated in the Setting section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Sets theta_0 = 0 and theta_t = theta(x.take (t - 1)) for t >= 1, enforcing strict causality (verified by Sanity.position_causal and Sanity.position_fails)."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.netGain",
+      "discipline": "econ-finance",
+      "canonical_reference": "Yuri Kabanov and Mher Safarian, Markets with Transaction Costs: Mathematical Theory (Springer, 2009), Chapter 3 (discrete-time trading with proportional transaction costs and liquidation value); defined in the Setting section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exact formula sum_{t=1}^n v_t r_t - c (sum_{t=1}^n |v_t - v_{t-1}| + |v_n|), including opening and closing liquidation costs (verified by Sanity.netGain_holds and Sanity.netGain_fails)."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.ruleGain",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (net gain P_n(theta) liquidated at date n).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Evaluates netGain c (position theta x) (move x) x.length; exact match to P_n(theta)."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.clairvoyantGain",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (clairvoyant sign benchmark Q_n = P_n(r)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Evaluates netGain c (move x) (move x) x.length with starting position 0, matching Q_n = P_n(r) exactly."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.tradingGap",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (trading gap Q_n - P_n(theta)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exact difference clairvoyantGain c x - ruleGain c theta x."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.PairsWithin",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section and Theorem part (a) (pairwise correlation tolerance |E r_s r_t| <= rho, relaxing exact pairwise independence and related to Babai, \"Entropy Versus Pairwise Independence\", Propositions 7.1–7.2).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Ranges over all probability measures on (iota -> Bool) with |E[r_s r_t]| <= rho for all s < t, without requiring zero means or uniform/finite support."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.IsFairLaw",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (rho-fair law, generalizing pairwise independence as in Noga Alon and Joel H. Spencer, The Probabilistic Method, 4th ed., Wiley, 2016, Section 16.2, and approximate pairwise correlation in Babai, \"Entropy Versus Pairwise Independence\", Propositions 7.1–7.2).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Requires PairsWithin rho P together with zero coordinate means E[r_t] = 0 for every date t."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.firstMoves",
+      "discipline": "econ-finance",
+      "canonical_reference": "Patrick Billingsley, Probability and Measure (3rd ed., Wiley, 1995), Section 36 (finite-dimensional distributions / marginal laws); stated in the Setting section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exact finite-dimensional marginal pushforward P.map (fun omega i => omega i) from Measure (Nat -> Bool) to Measure (Fin T -> Bool)."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.IsSupported",
+      "discipline": "econ-finance",
+      "canonical_reference": "Patrick Billingsley, Probability and Measure (3rd ed., Wiley, 1995), Section 2 (positive-probability cylinder events); stated in the Setting section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Checks 0 < P {omega | x <+: List.ofFn omega}, which is true iff prefix x has length <= T and strictly positive cylinder probability."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.IsSolvent",
+      "discipline": "econ-finance",
+      "canonical_reference": "Yuri Kabanov and Mher Safarian, Markets with Transaction Costs: Mathematical Theory (Springer, 2009), Chapter 3 (solvency / non-negative liquidation value); defined in the Setting section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Requires 0 <= ruleGain c theta x on every positive-probability prefix x of length <= T (empty prefix has gain 0, so including n = 0 is equivalent to n >= 1)."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.expectedGap",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (expected shortfall E[Q_T - P_T(theta)]).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Bochner expectation of tradingGap c theta (List.ofFn omega) under P on the finite space Fin T -> Bool."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.solventGaps",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (set of expected gaps over all rho-fair laws of length T and solvent rules).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Joint existential over (P, theta) allows the rule theta to depend arbitrarily on the known law P."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.allGaps",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (set of expected gaps over all rho-fair laws of length T and causal rules without solvency).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Joint existential over (P, theta) with IsFairLaw rho P and no solvency constraint."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.leastGap",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (least expected solvent trading gap D_c(T; rho)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Real infimum sInf (solventGaps c T rho); proved to be a genuine IsGLB in leastGap_isGLB."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.leastGapWithoutSolvency",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (least expected trading gap without solvency D°_c(T; rho)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Real infimum sInf (allGaps c T rho); proved to be a genuine IsGLB in leastGap_isGLB."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.logStar",
+      "discipline": "econ-finance",
+      "canonical_reference": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein, Introduction to Algorithms (3rd ed., MIT Press, 2009), Section 3.2 (Iterated logarithm function); stated in the Setting section (Iterated logarithm) of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as Nat.sInf {k : Nat | (Real.logb 2)^[k] x <= 1}; existence, minimality, and base values 0, 1, 2, 3, 4 are verified in logStar_spec."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.logLog",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (The rate function: ell(x) = log_2 log_2 max(x, 2)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exact match to ell(x) = log_2 log_2 max(x, 2) >= 0."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.pairHorizon",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (The rate function: min(T, 1/rho) with 1/0 = infinity).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exact match: returns T when rho = 0 and min(T, 1/rho) otherwise."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.starExcess",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (The rate function: Delta(T, rho) = max(0, log* T - log*(1/rho)) with Delta(T, 0) = 0).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exact match with real-number subtraction after casting Nat to Real."
+    },
+    {
+      "decl": "PairwiseFairSolventTradingGapSynthesis.rate",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Setting section (The rate function: Lambda(T, rho) = ell(min(T, 1/rho)) + (1 - rho) Delta(T, rho)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exact match; Sanity.rate_fails confirms the (1 - rho) factor is active."
+    }
+  ],
+  "shipped_source_files": 23
+}

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PairwiseFairSolventTradingGapSynthesis.logStar_spec",
+    "PairwiseFairSolventTradingGapSynthesis.leastGap_isGLB",
+    "PairwiseFairSolventTradingGapSynthesis.near_fair_crossover",
+    "PairwiseFairSolventTradingGapSynthesis.lower_bound",
+    "PairwiseFairSolventTradingGapSynthesis.upper_bound",
+    "PairwiseFairSolventTradingGapSynthesis.fixed_tolerance",
+    "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff",
+    "PairwiseFairSolventTradingGapSynthesis.exact_case"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

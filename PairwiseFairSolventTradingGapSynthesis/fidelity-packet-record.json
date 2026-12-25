@@ -1,0 +1,218 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "d050e20ddd1d22116ad52e84326c9b0bd433ead5399d1ac2967797b26800add7",
+    "lake-manifest.json": "d4f1cae8c9c19a440a0f283177443300249c1b1f7ff30cd9827608401ea7114f",
+    "lakefile.toml": "3e203cadf3a8b0fec75705e06ef190025378f3720c49abb9a448af442a1eeb1d",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "ebcbfdec74e8a2a3ede4996dc051ccc372aef58863dd8d0b00377453b27146d2",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.IsFairLaw.mk",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.IsFairLaw.rec",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.PairsWithin.mk",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.PairsWithin.rec",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.exact_case",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.exact_case",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.expectedGap",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.fixed_tolerance",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.leastGap",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.leastGapWithoutSolvency",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.leastGap_isGLB",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.logLog",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.logStar",
+        "details": [
+          "InfSet.sInf",
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.logStar_spec",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.lower_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.move",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.near_fair_crossover",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.netGain",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.pairHorizon",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.position",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.starExcess",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PairwiseFairSolventTradingGapSynthesis.upper_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "PairwiseFairSolventTradingGapSynthesis.exact_case": "∃ (T : ℕ) (_ : 2 ≤ T) (c : ℝ) (_ : c ∈ Set.Icc 0 (1 / 2)), True",
+      "PairwiseFairSolventTradingGapSynthesis.fixed_tolerance": "∃ (ρ : ℝ) (_ : ρ ∈ Set.Ioc 0 1), True",
+      "PairwiseFairSolventTradingGapSynthesis.leastGap_isGLB": "∃ (T : ℕ) (ρ : ℝ) (c : ℝ) (_ : 0 ≤ ρ) (_ : c ∈ Set.Icc 0 (1 / 2)), True",
+      "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff": "∃ (c : ℝ) (_ : c ∈ Set.Ico 0 (1 / 2)) (ρ : ℕ → ℝ) (_ : ∀ (T : ℕ), ρ T ∈ Set.Icc 0 1), True",
+      "PairwiseFairSolventTradingGapSynthesis.logStar_spec": "True",
+      "PairwiseFairSolventTradingGapSynthesis.lower_bound": "∃ (T : ℕ) (_ : 2 ≤ T) (ρ : ℝ) (_ : ρ ∈ Set.Icc 0 1) (c : ℝ) (_ : c ∈ Set.Icc 0 (1 / 2)), True",
+      "PairwiseFairSolventTradingGapSynthesis.near_fair_crossover": "∃ (T : ℕ) (_ : 2 ≤ T) (ρ : ℝ) (_ : ρ ∈ Set.Icc 0 1) (c : ℝ) (_ : c ∈ Set.Icc 0 (1 / 2)), True",
+      "PairwiseFairSolventTradingGapSynthesis.upper_bound": "∃ (ρ : ℝ) (_ : ρ ∈ Set.Icc 0 1), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "PairwiseFairSolventTradingGapSynthesis.exact_case": "f962f65a651b3952573807b14f6ca78a44e9a5ea9bc27672dfe5ae4eb7a5e260",
+      "PairwiseFairSolventTradingGapSynthesis.fixed_tolerance": "fd363a88ee4adaf07333c0921b14e90df28fbae51c6e86511ef92277ef18baf0",
+      "PairwiseFairSolventTradingGapSynthesis.leastGap_isGLB": "a9cba455d5c12ea4f0a83fd4a0a7e734f8402d7dfd056e877cfa263f83d34730",
+      "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff": "6c2866c094c689cc89c2df59ef6c2bcbc19c9063b4eb12ac4cdcc70d3314a09f",
+      "PairwiseFairSolventTradingGapSynthesis.logStar_spec": "f75b135df0a86d995cd0bf7b531fdad165def3ea530d644096261b56891cf639",
+      "PairwiseFairSolventTradingGapSynthesis.lower_bound": "5973b653746193e2bea54d3a1dde0b0d499037839183aa6bb74954bb268b5b68",
+      "PairwiseFairSolventTradingGapSynthesis.near_fair_crossover": "427b867fc4e89863b0b1b2c7ba7263fc95bbec7496f04e65c43a99f649ada9c4",
+      "PairwiseFairSolventTradingGapSynthesis.upper_bound": "41b1f0b7a798c6a6752b8f076140b05488a23b25c126a61ca9ac8f0f0db25a30"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "PairwiseFairSolventTradingGapSynthesis"
+}

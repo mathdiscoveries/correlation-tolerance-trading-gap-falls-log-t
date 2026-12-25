@@ -1,0 +1,86 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Any fixed correlation tolerance cuts the pairwise-fair trading gap from log log T to log* T",
+  "description": "Fix T ≥ 2, a tolerance ρ in [0,1] and a cost c in [0,1/2] per unit traded. A trader knows the law of T up/down moves with mean 0 and pair correlations at most ρ in absolute value, and holds positions in [-1,1] that depend on past moves only and never lead to a negative net gain. Let D be the least expected gap to perfect foresight, over all such laws and rules. Then D differs from 2(1-2c) Λ(T,ρ) by at most 19, where Λ = log₂log₂ max(min(T,1/ρ),2) + (1-ρ) max(0, log* T - log*(1/ρ)), without the second term for ρ = 0. So for fixed ρ > 0 the gap is 2(1-2c)(1-ρ) log* T up to a bound that depends on ρ. For fixed c < 1/2, the law 2(1-2c) log₂log₂ T + O(1) holds if and only if, for some δ > 0, the tolerance is at most T^(-δ) for all large T. Lean proves all 8 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "pairwise independence",
+    "iterated logarithm",
+    "sequential prediction",
+    "transaction costs",
+    "math.PR",
+    "q-fin.MF",
+    "MSC 2020: 60C05",
+    "MSC 2020: 91G80",
+    "MSC 2020: 60G42"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/correlation-tolerance-trading-gap-falls-log-t",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1503.08154",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:math/0405601",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2612.01408",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1214/aos/1017939242",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25585707",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2001.03710",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:0704.3358",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/0167-7152(85)90017-3",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2308.03142",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2402.13400",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

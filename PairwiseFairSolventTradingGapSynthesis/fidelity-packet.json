@@ -1,0 +1,459 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "pairsWithin",
+              "type": "PairwiseFairSolventTradingGapSynthesis.PairsWithin ρ P"
+            },
+            {
+              "binder": "explicit",
+              "name": "mean",
+              "type": "∀ (t : ι), ∫ (ω : ι → Bool), PairwiseFairSolventTradingGapSynthesis.sign (ω t) ∂P = 0"
+            }
+          ],
+          "name": "PairwiseFairSolventTradingGapSynthesis.IsFairLaw.mk",
+          "type": "∀ {ι : Type} [inst : LT ι] {ρ : ℝ} {P : MeasureTheory.Measure (ι → Bool)},\n  PairwiseFairSolventTradingGapSynthesis.PairsWithin ρ P →\n    (∀ (t : ι), ∫ (ω : ι → Bool), PairwiseFairSolventTradingGapSynthesis.sign (ω t) ∂P = 0) →\n      PairwiseFairSolventTradingGapSynthesis.IsFairLaw ρ P"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "pairsWithin",
+          "projection": "PairwiseFairSolventTradingGapSynthesis.IsFairLaw.pairsWithin",
+          "type": "PairwiseFairSolventTradingGapSynthesis.PairsWithin ρ P"
+        },
+        {
+          "binder": "explicit",
+          "name": "mean",
+          "projection": "PairwiseFairSolventTradingGapSynthesis.IsFairLaw.mean",
+          "type": "∀ (t : ι), ∫ (ω : ι → Bool), PairwiseFairSolventTradingGapSynthesis.sign (ω t) ∂P = 0"
+        }
+      ],
+      "kind": "structure",
+      "name": "PairwiseFairSolventTradingGapSynthesis.IsFairLaw",
+      "type": "{ι : Type} → [LT ι] → ℝ → MeasureTheory.Measure (ι → Bool) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.IsSolvent",
+      "type": "{T : ℕ} → ℝ → PairwiseFairSolventTradingGapSynthesis.Rule → MeasureTheory.Measure (Fin T → Bool) → Prop",
+      "value": "fun {T : ℕ} (c : ℝ) (θ : PairwiseFairSolventTradingGapSynthesis.Rule) (P : MeasureTheory.Measure (Fin T → Bool)) =>\n  ∀ (x : List Bool),\n    PairwiseFairSolventTradingGapSynthesis.IsSupported P x → 0 ≤ PairwiseFairSolventTradingGapSynthesis.ruleGain c θ x"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.IsSupported",
+      "type": "{T : ℕ} → MeasureTheory.Measure (Fin T → Bool) → List Bool → Prop",
+      "value": "fun {T : ℕ} (P : MeasureTheory.Measure (Fin T → Bool)) (x : List Bool) => 0 < P {ω : Fin T → Bool | x <+: List.ofFn ω}",
+      "value_typed": "fun {T : ℕ} (P : MeasureTheory.Measure (Fin T → Bool)) (x : List Bool) =>\n  0 < (P : Set (Fin T → Bool) → ENNReal) {ω : Fin T → Bool | x <+: List.ofFn ω}"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "isProbabilityMeasure",
+              "type": "MeasureTheory.IsProbabilityMeasure P"
+            },
+            {
+              "binder": "explicit",
+              "name": "pair",
+              "type": "∀ (s t : ι), s < t → |∫ (ω : ι → Bool), PairwiseFairSolventTradingGapSynthesis.sign (ω s) * PairwiseFairSolventTradingGapSynthesis.sign (ω t) ∂P| ≤ ρ"
+            }
+          ],
+          "name": "PairwiseFairSolventTradingGapSynthesis.PairsWithin.mk",
+          "type": "∀ {ι : Type} [inst : LT ι] {ρ : ℝ} {P : MeasureTheory.Measure (ι → Bool)},\n  MeasureTheory.IsProbabilityMeasure P →\n    (∀ (s t : ι),\n        s < t →\n          |∫ (ω : ι → Bool),\n                PairwiseFairSolventTradingGapSynthesis.sign (ω s) *\n                  PairwiseFairSolventTradingGapSynthesis.sign (ω t) ∂P| ≤\n            ρ) →\n      PairwiseFairSolventTradingGapSynthesis.PairsWithin ρ P"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "isProbabilityMeasure",
+          "projection": "PairwiseFairSolventTradingGapSynthesis.PairsWithin.isProbabilityMeasure",
+          "type": "MeasureTheory.IsProbabilityMeasure P"
+        },
+        {
+          "binder": "explicit",
+          "name": "pair",
+          "projection": "PairwiseFairSolventTradingGapSynthesis.PairsWithin.pair",
+          "type": "∀ (s t : ι), s < t → |∫ (ω : ι → Bool), PairwiseFairSolventTradingGapSynthesis.sign (ω s) * PairwiseFairSolventTradingGapSynthesis.sign (ω t) ∂P| ≤ ρ"
+        }
+      ],
+      "kind": "structure",
+      "name": "PairwiseFairSolventTradingGapSynthesis.PairsWithin",
+      "type": "{ι : Type} → [LT ι] → ℝ → MeasureTheory.Measure (ι → Bool) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.Rule",
+      "type": "Type",
+      "value": "List Bool → ↑(Set.Icc (-1) 1)",
+      "value_typed": "List Bool → (↑(Set.Icc (-1) 1) : Type)"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.allGaps",
+      "type": "ℝ → ℕ → ℝ → Set ℝ",
+      "value": "fun (c : ℝ) (T : ℕ) (ρ : ℝ) =>\n  {g : ℝ |\n    ∃ (P : MeasureTheory.Measure (Fin T → Bool)) (θ : PairwiseFairSolventTradingGapSynthesis.Rule),\n      PairwiseFairSolventTradingGapSynthesis.IsFairLaw ρ P ∧\n        g = PairwiseFairSolventTradingGapSynthesis.expectedGap c θ P}"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.clairvoyantGain",
+      "type": "ℝ → List Bool → ℝ",
+      "value": "fun (c : ℝ) (x : List Bool) =>\n  PairwiseFairSolventTradingGapSynthesis.netGain c (PairwiseFairSolventTradingGapSynthesis.move x)\n    (PairwiseFairSolventTradingGapSynthesis.move x) x.length"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.expectedGap",
+      "type": "{T : ℕ} → ℝ → PairwiseFairSolventTradingGapSynthesis.Rule → MeasureTheory.Measure (Fin T → Bool) → ℝ",
+      "value": "fun {T : ℕ} (c : ℝ) (θ : PairwiseFairSolventTradingGapSynthesis.Rule) (P : MeasureTheory.Measure (Fin T → Bool)) =>\n  ∫ (ω : Fin T → Bool), PairwiseFairSolventTradingGapSynthesis.tradingGap c θ (List.ofFn ω) ∂P"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.firstMoves",
+      "type": "(T : ℕ) → MeasureTheory.Measure (ℕ → Bool) → MeasureTheory.Measure (Fin T → Bool)",
+      "value": "fun (T : ℕ) (P : MeasureTheory.Measure (ℕ → Bool)) =>\n  MeasureTheory.Measure.map (fun (ω : ℕ → Bool) (i : Fin T) => ω ↑i) P",
+      "value_typed": "fun (T : ℕ) (P : MeasureTheory.Measure (ℕ → Bool)) =>\n  MeasureTheory.Measure.map (fun (ω : ℕ → Bool) (i : Fin T) => ω (↑i : ℕ)) P"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.leastGap",
+      "type": "ℝ → ℕ → ℝ → ℝ",
+      "value": "fun (c : ℝ) (T : ℕ) (ρ : ℝ) => sInf (PairwiseFairSolventTradingGapSynthesis.solventGaps c T ρ)"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.leastGapWithoutSolvency",
+      "type": "ℝ → ℕ → ℝ → ℝ",
+      "value": "fun (c : ℝ) (T : ℕ) (ρ : ℝ) => sInf (PairwiseFairSolventTradingGapSynthesis.allGaps c T ρ)"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.logLog",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => Real.logb 2 (Real.logb 2 (max x 2))"
+    },
+    {
+      "equations": [
+        {
+          "name": "PairwiseFairSolventTradingGapSynthesis.logStar.eq_1",
+          "statement": "∀ (x : ℝ), PairwiseFairSolventTradingGapSynthesis.logStar x = sInf {k : ℕ | (Real.logb 2)^[k] x ≤ 1}"
+        }
+      ],
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.logStar",
+      "type": "ℝ → ℕ",
+      "value": "fun (x : ℝ) => sInf {k : ℕ | (Real.logb 2)^[k] x ≤ 1}"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.move",
+      "type": "List Bool → ℕ → ℝ",
+      "value": "fun (x : List Bool) (t : ℕ) => if t = 0 then 0 else x[t - 1]?.elim 0 PairwiseFairSolventTradingGapSynthesis.sign"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.netGain",
+      "type": "ℝ → (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℝ",
+      "value": "fun (c : ℝ) (v r : ℕ → ℝ) (n : ℕ) =>\n  ∑ t ∈ Finset.Icc 1 n, v t * r t - c * (∑ t ∈ Finset.Icc 1 n, |v t - v (t - 1)| + |v n|)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.pairHorizon",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (T : ℕ) (ρ : ℝ) => if ρ = 0 then ↑T else min (↑T) (1 / ρ)",
+      "value_typed": "fun (T : ℕ) (ρ : ℝ) => if ρ = 0 then (↑T : ℝ) else min (↑T : ℝ) (1 / ρ)"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.position",
+      "type": "PairwiseFairSolventTradingGapSynthesis.Rule → List Bool → ℕ → ℝ",
+      "value": "fun (θ : PairwiseFairSolventTradingGapSynthesis.Rule) (x : List Bool) (t : ℕ) =>\n  if t = 0 then 0 else ↑(θ (List.take (t - 1) x))",
+      "value_typed": "fun (θ : PairwiseFairSolventTradingGapSynthesis.Rule) (x : List Bool) (t : ℕ) =>\n  if t = 0 then 0 else (↑(θ (List.take (t - 1) x)) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.rate",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (T : ℕ) (ρ : ℝ) =>\n  PairwiseFairSolventTradingGapSynthesis.logLog (PairwiseFairSolventTradingGapSynthesis.pairHorizon T ρ) +\n    (1 - ρ) * PairwiseFairSolventTradingGapSynthesis.starExcess T ρ"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.ruleGain",
+      "type": "ℝ → PairwiseFairSolventTradingGapSynthesis.Rule → List Bool → ℝ",
+      "value": "fun (c : ℝ) (θ : PairwiseFairSolventTradingGapSynthesis.Rule) (x : List Bool) =>\n  PairwiseFairSolventTradingGapSynthesis.netGain c (PairwiseFairSolventTradingGapSynthesis.position θ x)\n    (PairwiseFairSolventTradingGapSynthesis.move x) x.length"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.sign",
+      "type": "Bool → ℝ",
+      "value": "fun (b : Bool) => if b = true then 1 else -1"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.solventGaps",
+      "type": "ℝ → ℕ → ℝ → Set ℝ",
+      "value": "fun (c : ℝ) (T : ℕ) (ρ : ℝ) =>\n  {g : ℝ |\n    ∃ (P : MeasureTheory.Measure (Fin T → Bool)) (θ : PairwiseFairSolventTradingGapSynthesis.Rule),\n      PairwiseFairSolventTradingGapSynthesis.IsFairLaw ρ P ∧\n        PairwiseFairSolventTradingGapSynthesis.IsSolvent c θ P ∧\n          g = PairwiseFairSolventTradingGapSynthesis.expectedGap c θ P}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.starExcess",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (T : ℕ) (ρ : ℝ) =>\n  if ρ = 0 then 0\n  else\n    max 0\n      (↑(PairwiseFairSolventTradingGapSynthesis.logStar ↑T) - ↑(PairwiseFairSolventTradingGapSynthesis.logStar (1 / ρ)))",
+      "value_typed": "fun (T : ℕ) (ρ : ℝ) =>\n  if ρ = 0 then 0\n  else\n    max 0\n      ((↑(PairwiseFairSolventTradingGapSynthesis.logStar (↑T : ℝ)) : ℝ) -\n        (↑(PairwiseFairSolventTradingGapSynthesis.logStar (1 / ρ)) : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "PairwiseFairSolventTradingGapSynthesis.tradingGap",
+      "type": "ℝ → PairwiseFairSolventTradingGapSynthesis.Rule → List Bool → ℝ",
+      "value": "fun (c : ℝ) (θ : PairwiseFairSolventTradingGapSynthesis.Rule) (x : List Bool) =>\n  PairwiseFairSolventTradingGapSynthesis.clairvoyantGain c x - PairwiseFairSolventTradingGapSynthesis.ruleGain c θ x"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.IsFairLaw.mk",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.IsFairLaw.rec",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.PairsWithin.mk",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.PairsWithin.rec",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.exact_case",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.exact_case",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.expectedGap",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.fixed_tolerance",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.leastGap",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.leastGapWithoutSolvency",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.leastGap_isGLB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.logLog",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.logStar",
+      "details": [
+        "InfSet.sInf",
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.logStar_spec",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.move",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.near_fair_crossover",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.netGain",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.pairHorizon",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.position",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.starExcess",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PairwiseFairSolventTradingGapSynthesis.upper_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PairwiseFairSolventTradingGapSynthesis.exact_case",
+      "statement": "∀ (T : ℕ), 2 ≤ T → ∀ c ∈ Set.Icc 0 (1 / 2), |PairwiseFairSolventTradingGapSynthesis.leastGap c T 0 - 2 * (1 - 2 * c) * Real.logb 2 (Real.logb 2 ↑T)| ≤ 19",
+      "statement_sha256": "f962f65a651b3952573807b14f6ca78a44e9a5ea9bc27672dfe5ae4eb7a5e260",
+      "statement_typed": "∀ (T : ℕ), 2 ≤ T → ∀ c ∈ Set.Icc 0 (1 / 2), |PairwiseFairSolventTradingGapSynthesis.leastGap c T 0 - 2 * (1 - 2 * c) * Real.logb 2 (Real.logb 2 (↑T : ℝ))| ≤ 19"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PairwiseFairSolventTradingGapSynthesis.fixed_tolerance",
+      "statement": "∀ ρ ∈ Set.Ioc 0 1, ∃ (C : ℝ), ∀ (T : ℕ), 2 ≤ T → ∀ c ∈ Set.Icc 0 (1 / 2), |PairwiseFairSolventTradingGapSynthesis.leastGap c T ρ - 2 * (1 - 2 * c) * (1 - ρ) * ↑(PairwiseFairSolventTradingGapSynthesis.logStar ↑T)| ≤ C",
+      "statement_sha256": "fd363a88ee4adaf07333c0921b14e90df28fbae51c6e86511ef92277ef18baf0",
+      "statement_typed": "∀ ρ ∈ Set.Ioc 0 1, ∃ (C : ℝ), ∀ (T : ℕ), 2 ≤ T → ∀ c ∈ Set.Icc 0 (1 / 2), |PairwiseFairSolventTradingGapSynthesis.leastGap c T ρ - 2 * (1 - 2 * c) * (1 - ρ) * (↑(PairwiseFairSolventTradingGapSynthesis.logStar (↑T : ℝ)) : ℝ)| ≤ C"
+    },
+    {
+      "name": "PairwiseFairSolventTradingGapSynthesis.leastGap_isGLB",
+      "statement": "∀ (T : ℕ) (ρ c : ℝ), 0 ≤ ρ → c ∈ Set.Icc 0 (1 / 2) → IsGLB (PairwiseFairSolventTradingGapSynthesis.solventGaps c T ρ) (PairwiseFairSolventTradingGapSynthesis.leastGap c T ρ) ∧ IsGLB (PairwiseFairSolventTradingGapSynthesis.allGaps c T ρ) (PairwiseFairSolventTradingGapSynthesis.leastGapWithoutSolvency c T ρ) ∧ 0 ≤ PairwiseFairSolventTradingGapSynthesis.leastGapWithoutSolvency c T ρ ∧ PairwiseFairSolventTradingGapSynthesis.leastGapWithoutSolvency c T ρ ≤ PairwiseFairSolventTradingGapSynthesis.leastGap c T ρ",
+      "statement_sha256": "a9cba455d5c12ea4f0a83fd4a0a7e734f8402d7dfd056e877cfa263f83d34730"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PairwiseFairSolventTradingGapSynthesis.logLog_law_iff",
+      "statement": "∀ c ∈ Set.Ico 0 (1 / 2), ∀ (ρ : ℕ → ℝ), (∀ (T : ℕ), ρ T ∈ Set.Icc 0 1) → ((∃ (C : ℝ), ∀ᶠ (T : ℕ) in Filter.atTop, |PairwiseFairSolventTradingGapSynthesis.leastGap c T (ρ T) - 2 * (1 - 2 * c) * Real.logb 2 (Real.logb 2 ↑T)| ≤ C) ↔ ∃ (δ : ℝ), 0 < δ ∧ ∀ᶠ (T : ℕ) in Filter.atTop, ρ T ≤ ↑T ^ (-δ))",
+      "statement_sha256": "6c2866c094c689cc89c2df59ef6c2bcbc19c9063b4eb12ac4cdcc70d3314a09f",
+      "statement_typed": "∀ c ∈ Set.Ico 0 (1 / 2), ∀ (ρ : ℕ → ℝ), (∀ (T : ℕ), ρ T ∈ Set.Icc 0 1) → ((∃ (C : ℝ), ∀ᶠ (T : ℕ) in Filter.atTop, |PairwiseFairSolventTradingGapSynthesis.leastGap c T (ρ T) - 2 * (1 - 2 * c) * Real.logb 2 (Real.logb 2 (↑T : ℝ))| ≤ C) ↔ ∃ (δ : ℝ), 0 < δ ∧ ∀ᶠ (T : ℕ) in Filter.atTop, ρ T ≤ (↑T : ℝ) ^ (-δ))"
+    },
+    {
+      "name": "PairwiseFairSolventTradingGapSynthesis.logStar_spec",
+      "statement": "(∀ (x : ℝ), (Real.logb 2)^[PairwiseFairSolventTradingGapSynthesis.logStar x] x ≤ 1 ∧ ∀ (k : ℕ), (Real.logb 2)^[k] x ≤ 1 → PairwiseFairSolventTradingGapSynthesis.logStar x ≤ k) ∧ (∀ x ≤ 1, PairwiseFairSolventTradingGapSynthesis.logStar x = 0) ∧ PairwiseFairSolventTradingGapSynthesis.logStar 2 = 1 ∧ PairwiseFairSolventTradingGapSynthesis.logStar 4 = 2 ∧ PairwiseFairSolventTradingGapSynthesis.logStar 16 = 3 ∧ PairwiseFairSolventTradingGapSynthesis.logStar 65536 = 4",
+      "statement_sha256": "f75b135df0a86d995cd0bf7b531fdad165def3ea530d644096261b56891cf639"
+    },
+    {
+      "name": "PairwiseFairSolventTradingGapSynthesis.lower_bound",
+      "statement": "∀ (T : ℕ), 2 ≤ T → ∀ ρ ∈ Set.Icc 0 1, ∀ c ∈ Set.Icc 0 (1 / 2), (∀ (P : MeasureTheory.Measure (Fin T → Bool)), PairwiseFairSolventTradingGapSynthesis.PairsWithin ρ P → ∀ (θ : PairwiseFairSolventTradingGapSynthesis.Rule), 2 * (1 - 2 * c) * (PairwiseFairSolventTradingGapSynthesis.rate T ρ - 9.4) ≤ PairwiseFairSolventTradingGapSynthesis.expectedGap c θ P) ∧ 2 * (1 - 2 * c) * (PairwiseFairSolventTradingGapSynthesis.rate T ρ - 9.4) ≤ PairwiseFairSolventTradingGapSynthesis.leastGapWithoutSolvency c T ρ",
+      "statement_sha256": "5973b653746193e2bea54d3a1dde0b0d499037839183aa6bb74954bb268b5b68"
+    },
+    {
+      "name": "PairwiseFairSolventTradingGapSynthesis.near_fair_crossover",
+      "statement": "∀ (T : ℕ), 2 ≤ T → ∀ ρ ∈ Set.Icc 0 1, ∀ c ∈ Set.Icc 0 (1 / 2), |PairwiseFairSolventTradingGapSynthesis.leastGap c T ρ - 2 * (1 - 2 * c) * PairwiseFairSolventTradingGapSynthesis.rate T ρ| ≤ 19",
+      "statement_sha256": "427b867fc4e89863b0b1b2c7ba7263fc95bbec7496f04e65c43a99f649ada9c4"
+    },
+    {
+      "name": "PairwiseFairSolventTradingGapSynthesis.upper_bound",
+      "statement": "∀ ρ ∈ Set.Icc 0 1, ∃ (P : MeasureTheory.Measure (ℕ → Bool)) (θ : PairwiseFairSolventTradingGapSynthesis.Rule), PairwiseFairSolventTradingGapSynthesis.IsFairLaw ρ P ∧ ∀ c ∈ Set.Icc 0 (1 / 2), (∀ (x : List Bool), PairwiseFairSolventTradingGapSynthesis.IsSupported (PairwiseFairSolventTradingGapSynthesis.firstMoves x.length P) x → 0 ≤ PairwiseFairSolventTradingGapSynthesis.ruleGain c θ x ∧ (20 ≤ x.length → 3 ≤ PairwiseFairSolventTradingGapSynthesis.ruleGain c θ x)) ∧ (∀ (T : ℕ), 2 ≤ T → ∀ (x : List Bool), x.length = T → PairwiseFairSolventTradingGapSynthesis.IsSupported (PairwiseFairSolventTradingGapSynthesis.firstMoves T P) x → PairwiseFairSolventTradingGapSynthesis.tradingGap c θ x ≤ 2 * (1 - 2 * c) * (PairwiseFairSolventTradingGapSynthesis.logLog (PairwiseFairSolventTradingGapSynthesis.pairHorizon T ρ) + PairwiseFairSolventTradingGapSynthesis.starExcess T ρ) + 17) ∧ ∀ (T : ℕ), 2 ≤ T → PairwiseFairSolventTradingGapSynthesis.expectedGap c θ (PairwiseFairSolventTradingGapSynthesis.firstMoves T P) ≤ 2 * (1 - 2 * c) * PairwiseFairSolventTradingGapSynthesis.rate T ρ + 19",
+      "statement_sha256": "41b1f0b7a798c6a6752b8f076140b05488a23b25c126a61ca9ac8f0f0db25a30"
+    }
+  ]
+}
