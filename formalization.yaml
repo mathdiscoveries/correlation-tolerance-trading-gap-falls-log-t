@@ -15,12 +15,12 @@ classification:
 sources:
   - title: "Any fixed correlation tolerance cuts the pairwise-fair trading gap from log log T to log* T"
     authors: ["Tyler B. Hughes"]
-    id: "https://mathdiscoveries.org/results/correlation-tolerance-trading-gap-falls-log-t"
+    id: "https://doi.org/10.5281/zenodo.25640857"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/correlation-tolerance-trading-gap-falls-log-t"
+    location: "https://doi.org/10.5281/zenodo.25640857"
     relationship: other
     author_endorsement: participated
-    note: "The original source of the results, proved together with this package. The written proof is in sources/target.md and sources/proof.md."
+    note: "The original source of the results, proved together with this package. The written proof is in sources/target.md and sources/proof.md. Companion page: https://mathdiscoveries.org/results/correlation-tolerance-trading-gap-falls-log-t."
   - title: "On the Joint Entropy of d-Wise-Independent Variables"
     authors: ["Dmytro Gavinsky", "Pavel Pudlák"]
     id: "https://arxiv.org/abs/1503.08154"
