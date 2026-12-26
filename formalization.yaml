@@ -25,10 +25,10 @@ sources:
     authors: ["Tyler B. Hughes"]
     id: "unpublished-companion:exactly-uncorrelated-signs"
     type: other
-    location: "Unpublished. This package proves the result again: exact_case, and Steps 3 and 6 of sources/proof.md"
+    location: "https://doi.org/10.5281/zenodo.25640857"
     relationship: adapts
     author_endorsement: participated
-    note: "Unpublished earlier result of the same author, not archived separately. It is the case ρ = 0. exact_case proves the law again, with the error 19 in place of the earlier 12. Steps 3 and 6 of sources/proof.md adapt its deadlines and its law made of epochs, with full proof. It has no Lean formalization of its own."
+    note: "It was unpublished before the paper at this DOI, the first source, which states it as Corollary 8 (Exact case) and says in its introduction that it is an earlier unpublished result of the author. The earlier write-up is not public. It is the case ρ = 0. exact_case proves the law again, with the error 19 in place of the earlier 12. The construction of the first phase is older too: Steps 3 and 6 of sources/proof.md adapt its deadlines and its law made of epochs, with full proof. The earlier result has no Lean formalization of its own."
   - title: "On the Joint Entropy of d-Wise-Independent Variables"
     authors: ["Dmytro Gavinsky", "Pavel Pudlák"]
     id: "https://arxiv.org/abs/1503.08154"

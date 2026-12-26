@@ -28,7 +28,7 @@ Two more theorems support the definitions. `leastGap_isGLB` shows that `D_c(T; �
 - The error 19 is absolute and not optimized, so the estimate says something only for extremely long horizons. The main term has the factor `1-2c`, so near `c = 1/2` it can be smaller than the error.
 - For `ρ > 0`, a part of the law is shown to exist by a counting argument and is not given by a formula.
 - The factor `1-ρ` holds for the expected gap. The bound on every path does not have it.
-- The case `ρ = 0` is an earlier result of the same author, proved again here because the new law starts from it. It is unpublished and not archived separately. `exact_case` has the error 19 in place of the earlier 12. Steps 3 and 6 of the [written proof](./sources/proof.md) adapt its deadlines and its law made of epochs, with full proof.
+- The case `ρ = 0` is an earlier result of the same author, proved again here because the new law starts from it. It was unpublished before the paper, which states it as Corollary 8, and the earlier write-up is not public. `exact_case` has the error 19 in place of the earlier 12. Steps 3 and 6 of the [written proof](./sources/proof.md) adapt its deadlines and its law made of epochs, with full proof.
 
 ## Lean package
 
