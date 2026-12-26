@@ -10,8 +10,8 @@ Claim: Any fixed correlation tolerance cuts the pairwise-fair trading gap from l
 | 2026-12-25T03:31:01Z | hexagon |  |  | pairwise independent signs trading transaction costs clairvoyant betting | 0 | 0 | records/20261225T033101Z-hexagon-pairwise-independent-signs-trading-trans.json |
 | 2026-12-25T03:31:06Z | datacite |  |  | Babai AND (conjecture OR pairwise independence) | 14 | 10 | records/20261225T033106Z-datacite-babai-and-conjecture-or-pairwise-indepen.json |
 | 2026-12-25T03:31:10Z | oeis |  |  | pairwise independent binary sequences | 4 | 4 | records/20261225T033110Z-oeis-pairwise-independent-binary-sequences.json |
-| 2026-12-25T03:31:16Z | scholar | pairwise-fair-solvent-trading-gap-synthesis | novelty | "pairwise independent" "sequential prediction" binary cumulative mistakes Bayes error |  | 3 | records/20261225T033116Z-scholar-pairwise-independent-sequential-predicti.json |
-| 2026-12-25T03:31:20Z | core | pairwise-fair-solvent-trading-gap-synthesis | novelty | abstract:(almost AND orthogonal) binary codes prefix tree Hamming distance entropy | 0 | 0 | records/20261225T033120Z-core-almost-orthogonal-binary-codes-prefix-tr.json |
+| 2026-12-25T03:31:16Z | scholar |  | novelty | "pairwise independent" "sequential prediction" binary cumulative mistakes Bayes error |  | 3 | records/20261225T033116Z-scholar-pairwise-independent-sequential-predicti.json |
+| 2026-12-25T03:31:20Z | core |  | novelty | abstract:(almost AND orthogonal) binary codes prefix tree Hamming distance entropy | 0 | 0 | records/20261225T033120Z-core-almost-orthogonal-binary-codes-prefix-tr.json |
 | 2026-12-25T03:31:34Z | datacite |  |  | titles.title:("pairwise independent" OR "pairwise independence" OR "pairwise fair") AND (prediction OR trading OR betting OR entropy) | 2 | 2 | records/20261225T033134Z-datacite-titles-title-pairwise-independent-or-pai.json |
 
 ## Candidates
