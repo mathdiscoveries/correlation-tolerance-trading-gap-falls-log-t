@@ -20,7 +20,15 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25640857"
     relationship: formalizes
     author_endorsement: participated
-    note: "The original source of the results, proved together with this package. The written proof is in sources/target.md and sources/proof.md. Companion page: https://mathdiscoveries.org/results/correlation-tolerance-trading-gap-falls-log-t."
+    note: "It first presents the results for a positive tolerance: near_fair_crossover, lower_bound, upper_bound, fixed_tolerance and logLog_law_iff. It also proves the case ρ = 0 (exact_case) again, which is an earlier unpublished result of the same author, the next source. The statements and the written proof are in sources/target.md and sources/proof.md. Companion page: https://mathdiscoveries.org/results/correlation-tolerance-trading-gap-falls-log-t."
+  - title: "Earlier unpublished result on exactly uncorrelated signs (ρ = 0)"
+    authors: ["Tyler B. Hughes"]
+    id: "unpublished-companion:exactly-uncorrelated-signs"
+    type: other
+    location: "Unpublished. This package proves the result again: exact_case, and Steps 3 and 6 of sources/proof.md"
+    relationship: adapts
+    author_endorsement: participated
+    note: "Unpublished earlier result of the same author, not archived separately. It is the case ρ = 0. exact_case proves the law again, with the error 19 in place of the earlier 12. Steps 3 and 6 of sources/proof.md adapt its deadlines and its law made of epochs, with full proof. It has no Lean formalization of its own."
   - title: "On the Joint Entropy of d-Wise-Independent Variables"
     authors: ["Dmytro Gavinsky", "Pavel Pudlák"]
     id: "https://arxiv.org/abs/1503.08154"
@@ -42,9 +50,9 @@ sources:
     id: "https://people.cs.uchicago.edu/~laci/papers/13augEntropy.pdf"
     type: paper
     location: "https://people.cs.uchicago.edu/~laci/papers/13augEntropy.pdf"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Preliminary version of 2013. Entropy bounds for families with small pair correlations. Background for the literature comparison in sources/litsearch.md."
+    note: "Preliminary version of 2013. Entropy bounds for families with small pair correlations. The proof of Proposition 7.2 applies the pigeonhole principle to the few atoms of large probability. pr_le_of_pieces, the bound behind lower_bound for a positive tolerance, extends this idea to many equal restrictions."
   - title: "Price of Ignorance in Pairwise-Independent Prophet Inequalities"
     authors: ["Shaza Abdallah", "David Wajc"]
     id: "https://arxiv.org/abs/2612.01408"

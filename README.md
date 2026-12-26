@@ -28,7 +28,7 @@ Two more theorems support the definitions. `leastGap_isGLB` shows that `D_c(T; �
 - The error 19 is absolute and not optimized, so the estimate says something only for extremely long horizons. The main term has the factor `1-2c`, so near `c = 1/2` it can be smaller than the error.
 - For `ρ > 0`, a part of the law is shown to exist by a counting argument and is not given by a formula.
 - The factor `1-ρ` holds for the expected gap. The bound on every path does not have it.
-- The case `ρ = 0` is an earlier result of the same author, proved again here because the new law starts from it.
+- The case `ρ = 0` is an earlier result of the same author, proved again here because the new law starts from it. It is unpublished and not archived separately. `exact_case` has the error 19 in place of the earlier 12. Steps 3 and 6 of the [written proof](./sources/proof.md) adapt its deadlines and its law made of epochs, with full proof.
 
 ## Lean package
 
@@ -46,7 +46,7 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 
 ## Related literature
 
-None of these works states the results above. The [literature comparison](./sources/litsearch.md) says how each one differs.
+None of these works states the results above. The lower bound for `ρ > 0` extends an idea from the proof of Proposition 7.2 in the note of Babai. The [literature comparison](./sources/litsearch.md) says how each one differs.
 
 - Dmytro Gavinsky and Pavel Pudlák, *On the Joint Entropy of d-Wise-Independent Variables* (`arXiv:1503.08154`)
 - Itai Benjamini, Gady Kozma and Dan Romik, *Random walks with k-wise independent increments* (`arXiv:math/0405601`)
@@ -61,7 +61,7 @@ None of these works states the results above. The [literature comparison](./sour
 
 - **Dmytro Gavinsky and Pavel Pudlák** (2016), *"On the Joint Entropy of d-Wise-Independent Variables"* (`https://arxiv.org/abs/1503.08154`) — Also in Commentationes Mathematicae Universitatis Carolinae 57(3), 2016, pages 333-343. Bounds on the entropy of exactly independent d-tuples. Background for the literature comparison in sources/litsearch.md.
 - **Itai Benjamini, Gady Kozma, and Dan Romik**, *"Random walks with k-wise independent increments"* (`https://arxiv.org/abs/math/0405601`) — Partial sums of moves of which any k are independent. Background for the literature comparison in sources/litsearch.md.
-- **László Babai** (2013), *"Entropy Versus Pairwise Independence"* (`https://people.cs.uchicago.edu/~laci/papers/13augEntropy.pdf`) — Preliminary version of 2013. Entropy bounds for families with small pair correlations. Background for the literature comparison in sources/litsearch.md.
+- **László Babai** (2013), *"Entropy Versus Pairwise Independence"* (`https://people.cs.uchicago.edu/~laci/papers/13augEntropy.pdf`) — Preliminary version of 2013. Entropy bounds for families with small pair correlations. The proof of Proposition 7.2 applies the pigeonhole principle to the few atoms of large probability. pr_le_of_pieces, the bound behind lower_bound for a positive tolerance, extends this idea to many equal restrictions.
 - **Shaza Abdallah and David Wajc**, *"Price of Ignorance in Pairwise-Independent Prophet Inequalities"* (`https://arxiv.org/abs/2612.01408`) — A competitive ratio under pairwise independence. Background for the literature comparison in sources/litsearch.md.
 - **Nicolò Cesa-Bianchi and Gábor Lugosi** (1999), *"On prediction of individual sequences"* (`doi:10.1214/aos/1017939242`) — Prediction with expert advice for arbitrary sequences. Background for the literature comparison in sources/litsearch.md.
 - **Brandon Yates**, *"The largest joint tails of k-wise independent random variables, and sharp exponential moments from limited joint information"* (`doi:10.5281/zenodo.25585707`) — Joint tail bounds under limited independence. Background for the literature comparison in sources/litsearch.md.
