@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "three_epochs_548_dates",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "inputs_two_to_the_18",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "means_vanish",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_pairs_uncorrelated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "two_epochs_164_dates",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "two_epochs_on_all_inputs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "two_epochs_causal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "two_epochs_solvent",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "two_epochs_gap_bound",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "two_epochs_one_mistake_in_each_epoch",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lower_constant",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "claim_a_sum",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exact_case_lower",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hoeffding_exponent",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hoeffding_count",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deadlines",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "log_star_values",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "dates_three": {
+      "auxiliary": false,
+      "key": "dates_three",
+      "note": "Dates of the exact phase through epoch 3.",
+      "ratio": null,
+      "raw": "548",
+      "tex": "548",
+      "word": null
+    },
+    "dates_two": {
+      "auxiliary": false,
+      "key": "dates_two",
+      "note": "Dates of the exact phase through epoch 2.",
+      "ratio": null,
+      "raw": "164",
+      "tex": "164",
+      "word": null
+    }
+  }
+}
