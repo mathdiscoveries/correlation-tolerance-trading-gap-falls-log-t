@@ -108,7 +108,7 @@ sources:
     location: "https://arxiv.org/abs/2308.03142"
     relationship: background
     author_endorsement: not-contacted
-    note: "A mistake bound of order d log log n for halfspaces when the learner chooses the order of the points."
+    note: "A mistake bound O(d log log n log(1/delta)), with probability at least 1 - delta for 0 < delta <= 1/2 and n larger than a universal constant, for a homogeneous halfspace when the learner chooses the order of n i.i.d. uniform points on the sphere (Theorems 6 and 19)."
   - title: "The Dimension of Self-Directed Learning"
     authors: ["Pramith Devulapalli", "Steve Hanneke"]
     id: "https://arxiv.org/abs/2402.13400"

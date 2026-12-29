@@ -4,7 +4,7 @@ Notation is that of `target.md`. All logarithms are base 2 except ln. Write exp�
 
 For v = (v_1,…,v_T), v_0 = 0, let V(v) = Σ_{t≤T}|v_t − v_{t−1}| + |v_T|. V is a seminorm and P_T(v) = Σ v_t r_t − cV(v).
 
-**Overview.** The gap is governed by the number of wrong sign predictions. Each mistake reveals information. While tolerances are not felt, knowing S bits lets one predict about 2^S further dates before the next mistake, and the known information doubles at each mistake; this gives log log. Once the known information exceeds about 2·log(1/ρ) bits, a fixed state of S bits supports about exp(ρ²2^S) nearly uncorrelated signs, so the information grows as a tower; this gives log*. The factor 1−ρ appears because a set of paths of probability up to ρ can be made perfectly predictable for ever.
+**Overview.** The gap is governed by the number of wrong sign predictions. Each mistake reveals information. While tolerances are not felt, after a prefix of probability about 2^-S a prescribed continuation of m dates without a mistake has conditional probability at most about 2^S/m; the proof bounds the expected shortfall of the number of mistakes below one per block of a doubly exponential schedule of dates (the first-phase estimate of the paper), and this gives log log. Once the known information exceeds about 2·log(1/ρ) bits, a fixed state of S bits supports about exp(ρ²2^S) nearly uncorrelated signs, so the schedule of dates grows as a tower; this gives log*. The factor 1−ρ appears because a set of paths of probability up to ρ can be made perfectly predictable for ever.
 
 ---
 

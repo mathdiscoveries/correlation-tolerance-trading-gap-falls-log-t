@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": ".zenodo.json",
@@ -44,17 +44,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "b75e267f31811ef326360ae846a4d8a7b40696e8d7e46ff52addc60ca555a08f",
+      "source_sha256": "ad6bff71a25b5e556987c69666f198a8ed9d1350cb663cd65f9a3e998c902430",
       "source_lines": 72,
-      "reader_sha256": "dfcdfbe353d034ca04c5e22ff6677a02e4ca039425628900c69ef7968f624fbc",
+      "reader_sha256": "13dcfbea07087086ada82aaef7581033b2b74f6ba6570c6635d2405848611f9d",
       "reader_lines": 74,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "37c1d55d28860de98af298a1c780ea6fd7fae41f682c73681ca34061fd32c0af",
+      "source_sha256": "7b70c0a3a5dddc7d4be27260b5c13ef53d2a87594ad62091e5f8644158c64314",
       "source_lines": 185,
-      "reader_sha256": "b7093b7d11318daca0f5213f4cb1621ad361c4817ffb6944a2ff41daac105c17",
+      "reader_sha256": "3e85fe698bcb4a962e14a33948bea1827c941397751146e934c62d9d56133898",
       "reader_lines": 185,
       "summary": "standalone reader metadata export"
     },
