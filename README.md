@@ -1,4 +1,4 @@
-# Any fixed correlation tolerance cuts the pairwise-fair trading gap from log log T to log* T
+# Correlation tolerance: trading gap falls to $\log^* T$
 
 A trader bets on `T` up/down moves `r_1, …, r_T ∈ {-1, +1}`. The trader knows their joint law, holds a position `θ_t ∈ [-1, 1]` that depends on earlier moves only, and pays a cost `c ∈ [0, 1/2]` per unit traded. Each move has mean 0, and any two moves have correlation at most `ρ` in absolute value. How close can the expected net gain come to that of perfect foresight?
 

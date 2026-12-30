@@ -42,11 +42,11 @@ Let n_0 = 0 and n_i = 2^{3·2^{i−1}−1} for i ≥ 1 (4, 32, 2048, …). Summi
 
 **Claim A.** E min(M_{n_a}, a) ≥ a − 12/7.
 
-*Proof.* Let D_i = i − M_{n_i} for 0 ≤ i ≤ a; D_0 = 0. Fix d ≥ 1 and let i be the first index with D_i ≥ d, if it exists. Then i ≥ d. From D_{i−1} ≤ d−1 and D_i ≥ d we get i−d ≤ M_{n_{i−1}} ≤ M_{n_i} ≤ i−d. So there are exactly i−d mistakes up to n_{i−1} and none in (n_{i−1}, n_i]. For 1 ≤ j ≤ i−d, the index l = j+d−1 ≤ i−1 has D_l ≤ d−1, so M_{n_l} ≥ j and the j-th mistake date is at most n_{j+d−1}. Therefore at most ∏_{l=d}^{i−1} n_l prefixes at time n_{i−1} are compatible with this event, and on each of them all signs with dates in (n_{i−1}, n_i] are determined. By Lemma 1,
+*Proof.* Let D_i = i − M_{n_i} for 0 ≤ i ≤ a; D_0 = 0. Fix an integer d ≥ 1 and let i be the first index with D_i ≥ d, if it exists. Then i ≥ d. All D_l are integers and d is an integer, so D_{i−1} < d means D_{i−1} ≤ d−1. From this and D_i ≥ d we get i−d ≤ M_{n_{i−1}} ≤ M_{n_i} ≤ i−d. So there are exactly i−d mistakes up to n_{i−1} and none in (n_{i−1}, n_i]. For 1 ≤ j ≤ i−d, the index l = j+d−1 ≤ i−1 has D_l ≤ d−1, so M_{n_l} ≥ j and the j-th mistake date is at most n_{j+d−1}. Therefore at most ∏_{l=d}^{i−1} n_l prefixes at time n_{i−1} are compatible with this event, and on each of them all signs with dates in (n_{i−1}, n_i] are determined. By Lemma 1,
 
  P(first index is i) ≤ ∏_{l=d}^{i−1} n_l · ( 1/(n_i − n_{i−1}) + ρ ).
 
-Now ∏_{l=d}^{i−1} n_l = n_i 2^{−i−1}/∏_{1≤l<d} n_l ≤ n_i 2^{−i−1}4^{−(d−1)}, while 1/(n_i − n_{i−1}) ≤ 2/n_i and ρ ≤ 1/n_i (since n_i ≤ n_a ≤ 1/ρ). So the bound is at most (3/2)2^{−i}4^{1−d}. Summing over i ≥ d gives P(max_i D_i ≥ d) ≤ (3/2)8^{1−d}. As a − min(M_{n_a}, a) = max(D_a, 0), its expectation is at most Σ_{d≥1}(3/2)8^{1−d} = 12/7. ∎
+Now ∏_{l=d}^{i−1} n_l = n_i 2^{−i−1}/∏_{1≤l<d} n_l ≤ n_i 2^{−i−1}4^{−(d−1)}, while 1/(n_i − n_{i−1}) ≤ 2/n_i and ρ ≤ 1/n_i (since n_i ≤ n_a ≤ 1/ρ). So the bound is at most (3/2)2^{−i}4^{1−d}. Summing over i ≥ d gives P(max_i D_i ≥ d) ≤ (3/2)8^{1−d}. As a − min(M_{n_a}, a) = max(D_a, 0) takes values in the nonnegative integers, its expectation is the sum of P(D_a ≥ d) over the integers d ≥ 1, which is at most Σ_{d≥1}(3/2)8^{1−d} = 12/7. ∎
 
 By maximality X < n_{a+1}, so log X < 3·2^a and
 
@@ -194,7 +194,7 @@ Hence |E r_tr_{t′}| ≤ π_{j−1} + η_j ≤ ρ(1 − 2^{−(j−1)}) + ρ2^{
 
 ## Step 10. Solvency and gain
 
-P_n(θ) is nonincreasing in c, so take c = 1/2. For n ≤ 8, P_n = 0. For t ≥ 9, |θ_t| = 1. At t = 9 the increment of P is 1 − ½(1+1) = 0. For t ≥ 10 it is θ_tr_t − 1[θ_t ≠ θ_{t−1}], which is 0 or 1 at a date without mistake. It is 1 at the second or third date of a triple when θ does not change there, so correctly predicted triples of class 0,1,2,3 collect 2,1,0,1 at their last two dates. The warm-up contains each class once and no mistake, so P_n ≥ 0 for n ≤ 20 and P_20 ≥ 4.
+P_n(θ) is nonincreasing in c, so take c = 1/2. For n ≤ 8, P_n = 0. For t ≥ 9, |θ_t| = 1. At t = 9 the increment of P is 1 − ½(1+1) = 0. For t ≥ 10 it is θ_tr_t − 1[θ_t ≠ θ_{t−1}], which is 0 or 1 at a date without mistake. At a second or third date of a triple that is predicted correctly and at which θ does not change, the increment is 1 (at a mistake with θ unchanged it is −1), so correctly predicted triples of class 0,1,2,3 collect 2,1,0,1 at their last two dates. The warm-up contains each class once and no mistake, so P_n ≥ 0 for n ≤ 20 and P_20 ≥ 4.
 
 By Claim F and Step 8, every mistake after date 20 is the middle date of a triple on which θ is constant, and the other two dates of the triple are predicted correctly. The increment is −1 at the mistake and +1 at the next date. All other increments are ≥ 0, also on absorbed stretches. So P_n ≥ 4 for n ≥ 20 except at mistake dates, where P_n ≥ 3. This proves (b)1.
 
@@ -262,9 +262,10 @@ Since log*g ≤ g + 1 for g ≥ 0, (9) gives Λ ≤ log log T + 5, which complet
 
 # Machine checks (`verify.py`)
 
-- Full enumeration of the first phase through epoch 3 (548 dates, 2^18 atoms): means, Gram matrix, causality, solvency, gain, and (7) at c = 0 and c = 1/2 (all quantities are affine in c).
+- Full enumeration of the first phase through epoch 3 (548 dates, 2^18 atoms): means, Gram matrix, causality, solvency, gain, and (7) at c = 0 and c = 1/2 (all quantities are affine in c). For Claim F the mistakes are counted separately in each epoch: on every atom there is exactly one at dates 21–68, one at dates 69–164, one at dates 165–548, and none before date 21.
 - One second-phase epoch with ρ = 1/4 on the 2^13 states left by two exact epochs and K = 2^{⌊x/64⌋} = 256 blocks: all pair correlations of its 3236 dates, in exact integers.
-- A scaled-down law with two absorbing epochs (212 dates, 2^15 atoms), fully enumerated: correlation bound, means, causality, solvency, gain, (7), and the mistake count.
+- A scaled-down law with two absorbing epochs (212 dates, 2^15 atoms), fully enumerated: correlation bound, means, causality, solvency, gain, (7), and the mistake count, taken separately in each epoch (one if the path is unabsorbed before it, none otherwise).
 - The arithmetic of Claims A, B, D, G on finite ranges, Lemma 2 on the enumerated law, and the pathwise inequality (1) on random cases.
+- *Accuracy.* The checks on the enumerated signs (means, correlations, causality, accounts, mistake counts, Lemma 2), the inequalities between the deadlines n_i, the counting bound of Claim B, the tail bound Σ_i 2^{1−L_i/2} ≤ 4·2^{−2^{18}} < 0.01 used for (5), and the random cases of (1) are decided in integers or exact rationals. Floating-point logarithms decide the log* comparisons for Claim D, the union bound of Claim H in the instance with ρ = 1/4, part of the parameter inequalities of Step 7 at eight tolerances, and the comparison of the final constants with 19. These are numerical illustrations; the proof of those steps is the text above.
 
 The block counts prescribed in Step 7 start at 2^{256} or more, so the full second phase cannot be enumerated. The theorem rests on the proof above.

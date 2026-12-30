@@ -1,7 +1,16 @@
 #!/usr/bin/env python3
 """Finite checks for the tolerance law of target.md / proof.md.
 
-Decisive comparisons use integers or exact rationals.  The blocks prescribed by the proof
+Accuracy.  Every check on the enumerated signs (means, Gram matrices, correlations,
+causality, solvency, gain, gap, mistake counts, few-pattern lemma) is decided in integers or
+exact rationals; float arrays there only carry integers small enough to be exact.  So are the
+phase-one deadlines, the counting bound for prefixes, the tail of the tower errors and the
+pathwise inequality.  The checks whose names contain "floating point" are different: they
+are decided, in whole or in part, by floating-point logarithms.  They are the union bound
+of the block instance, the log* bookkeeping, the second-phase parameters and the constants.
+These are numerical estimates that illustrate steps proved in proof.md, not exact proofs.
+
+The blocks prescribed by the proof
 are astronomically long (first second-phase epoch: at least 2^255 blocks), so the
 second phase is checked on scaled-down instances of the same recipe.  The theorem for all
 T rests on proof.md, not on this script.
@@ -132,13 +141,16 @@ check("  all means are 0", not r.sum(axis=1, dtype=np.int64).any())
 check("  Gram matrix is the identity", np.array_equal(gram(r), (1 << 18) * np.eye(548, dtype=np.int64)))
 check("  rule depends on the strict past only", causal(r, th))
 mis = accounts("  exact phase", r, th)
-check("  exactly one mistake per epoch", np.all(mis == 3))
-fl = np.argwhere((th != 0) & (th != r))
+miss = (th != 0) & (th != r)
+per = [miss[a:b].sum(axis=0) for a, b in ((0, 20), (20, 68), (68, 164), (164, 548))]
+check("  exactly one mistake in each of dates 21-68, 69-164, 165-548, none before",
+      not per[0].any() and all(np.all(p == 1) for p in per[1:]) and np.all(mis == 3))
+fl = np.argwhere(miss)
 t_, a_ = fl[:, 0], fl[:, 1]
 check("  every mistake is the middle of a constant predicted triple",
       np.all((t_ - 20) % 3 == 1) and np.all(th[t_ - 1, a_] == th[t_, a_]) and np.all(th[t_ + 1, a_] == th[t_, a_])
       and np.all(r[t_ - 1, a_] == th[t_, a_]) and np.all(r[t_ + 1, a_] == th[t_, a_]))
-del r, th, fl
+del r, th, fl, miss, per
 g = fields(np.arange(1 << 13), W1 + [2, 3])
 bad = gram(phase1(*g[:4], g[4:], repair=False)[0])
 check("  negative control: without the repair the law is not pairwise fair",
@@ -158,7 +170,7 @@ rng = np.random.default_rng(20261225)
 wp = rng.integers(0, 2, size=(4 * K, 4, H // 8)) * 2 - 1       # w'(u, remainder)
 w = wp[:, u, xi] * s                                           # carriers
 x = rho ** 2 * H
-check("block count K = 2^floor(x/64) and union bound < 1",
+check("block count K = 2^floor(x/64); union bound < 1 (floating point)",
       K == 2 ** (x // 64) and math.log(64 * K * K + 32 * K * D) < float(x) / 16, f"x={x}")
 n4 = H // 4
 trip = np.repeat(np.arange(4 * K), 3)
@@ -241,8 +253,11 @@ for e, (a0, a1, was) in enumerate(epochs):
 check("  |corr| <= p + (1-p) * live correlation, epoch by epoch", ok, f"max corr {worst:.3f}")
 check("  rule depends on the strict past only", causal(r, th))
 mis = accounts("  absorption instance", r, th)
-check("  mistakes = 1 + number of live second-phase epochs, on every path",
-      np.array_equal(mis, 1 + sum((~w_).astype(np.int32) for _, _, w_ in epochs)))
+miss = (th != 0) & (th != r)
+check("  one mistake in dates 21-68, then one per live and none per absorbed epoch, on every path",
+      not miss[:20].any() and np.all(miss[20:68].sum(axis=0) == 1)
+      and all(np.array_equal(miss[a0:a1].sum(axis=0), (~w_).astype(np.int64)) for a0, a1, w_ in epochs)
+      and np.array_equal(mis, 1 + sum((~w_).astype(np.int32) for _, _, w_ in epochs)))
 check("  expected mistakes = 1 + sum(1-p)", Fr(int(mis.sum()), n) == 1 + sum(1 - p for p in absprob[:2]))
 
 # Lemma 2 on this law: event = {few patterns}, windows of dates
@@ -300,8 +315,11 @@ for a in range(0, 5):
     if a <= 2:
         M0 = 2 ** L0
         ok &= sum(math.comb(M0, i) for i in range(L0 + 1)) <= 2 ** (2 * L0 ** 2)
-check("tower deadlines: counting bound and log* bookkeeping", ok)
-check("tail of tower errors < 0.01", 2.0 ** (1 - 2 ** 18) + 2.0 ** -1000 < 0.01)
+check("tower deadlines: log* bookkeeping (floating point) and counting bound (exact)", ok)
+# L_1 >= 2^19 and L_i/2 grows by at least 1, so the terms 2^(1-L_i/2) at least halve and
+# their sum is at most twice the first one, 2 * 2^(1-2^18) = 4 / 2^(2^18).
+L1 = 2 ** (2 * 3 ** 2 + 1)
+check("tail of tower errors <= 4/2^(2^18) < 1/100 (exact integers)", L1 == 2 ** 19 and 400 < 2 ** (L1 // 2))
 
 ok, seen = True, []
 for rho in (Fr(1), Fr(9, 10), Fr(1, 2), Fr(1, 4), Fr(1, 10), Fr(1, 16), Fr(1, 100), Fr(1, 256)):
@@ -320,10 +338,10 @@ for rho in (Fr(1), Fr(9, 10), Fr(1, 2), Fr(1, 4), Fr(1, 10), Fr(1, 16), Fr(1, 10
     ok &= math.log2(x1) + e1 - 3 >= float(x1) / 128
     ok &= x1 / 128 >= 1 / rho
     seen.append((str(rho), I, e1))
-check("second-phase parameters of the proof at eight tolerances", ok, f"(rho, I, log2 K_1) = {seen}")
+check("second-phase parameters at eight tolerances (partly floating point)", ok, f"(rho, I, log2 K_1) = {seen}")
 low = 2 * (math.log2(3) + 12 / 7 + 0.01 + 6)
 upp = 8 + 2 * 5.01
-check("constants: lower offset and upper offset below 19", low < 19 and upp < 19, f"{low:.3f}, {upp:.3f}")
+check("constants: lower and upper offset below 19 (floating point)", low < 19 and upp < 19, f"{low:.3f}, {upp:.3f}")
 
 R = np.random.default_rng(7)
 ok = True
