@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Correlation tolerance: trading gap falls to $\\log^* T$"
+title: "The solvent trading gap under pairwise correlation bounds"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
